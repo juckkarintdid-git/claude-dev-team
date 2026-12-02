@@ -113,6 +113,12 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 .policy ul{margin:0 0 4px;padding-left:20px;max-width:72ch}
 .policy li{margin-bottom:4px}
 .ver{display:inline-block;font-family:var(--f-mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;color:var(--fixed);background:var(--fixed-soft);margin-left:6px;vertical-align:middle}
+.stages{list-style:none;padding:0;margin:12px 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.stages>li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stages .sn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;background:var(--accent);color:var(--surface)}
+.stages strong{font-family:var(--f-display);font-size:17px}
+.stages p{margin:6px 0;font-size:14.5px;line-height:1.55}
+.stages small{display:block;color:var(--muted);font-size:13px}
 </style>
 
 <div class="wrap">
@@ -138,7 +144,7 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 
 <main>
 <header class="hero">
-  <div class="eyebrow">CLAUDE CODE · MULTI-AGENT WORKFLOW · KIT V3</div>
+  <div class="eyebrow">CLAUDE CODE · MULTI-AGENT WORKFLOW · KIT V4</div>
   <h1>Dev Team Rules</h1>
   <p class="lead">Team rules for the multi-agent workflow. Claude Code loads this file in every session. Section 13 (company policy) is always in force; sections 1 to 12 stay inactive until the project is adopted or kicked off.</p>
   <ul class="facts">
@@ -185,6 +191,7 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
     <li>Never connect to or run commands on PROD.</li>
     <li>No secret values in git, config, images, documents, or chat.</li>
     <li>Never skip a GATE, even when asked. The user answers it explicitly.</li>
+    <li>Never hand over code (G3) until all four required stages are complete for the current code: Design, Dev, Code review, QA (<a href="#s3">section 3</a>).</li>
     <li>Never disable, skip, or delete tests or lint to pass.</li>
     <li>Never report a result you did not observe (tests, scans, deploys, human review).</li>
   </ul>
@@ -243,14 +250,29 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
   <span class="s">/feature</span><span class="a">→</span>
   <span class="g">G1</span><span class="a">→</span>
   <span class="s">/implement</span><span class="a">→</span>
-  <span class="s">/qa</span><span class="a">→</span>
   <span class="s">/check</span><span class="a">→</span>
+  <span class="s">/qa</span><span class="a">→</span>
+  <span class="s">/handover</span><span class="a">→</span>
   <span class="h">G3</span><span class="a">→</span>
   <span class="s">/deploy sit</span><span class="a">→</span>
   <span class="s">/deploy uat</span><span class="a">→</span>
   <span class="h">G4</span>
 </div>
 <p class="muted">Red GATEs are handovers: Claude stops and a developer does the next step.</p>
+
+<h3>Required stages before handover</h3>
+<p>Every ticket passes all four stages, in order, before G3. None can be waived, by PROJECT.md, a Checkpoint, or the user.</p>
+<ol class="stages">
+  <li><span class="sn">1</span><div><strong>Design</strong> <code>/feature</code><p><code>arch</code> writes a new design, or confirms existing design documents already cover every AC and writes a short reference design. A bug fix with no API, data model, or design change records <code>Design: no change</code> with a reason.</p><small>Evidence: <code>DESIGN-&lt;ID&gt;.md</code></small></div></li>
+  <li><span class="sn">2</span><div><strong>Dev</strong> <code>/implement</code> · <code>/bugfix</code><p>Every task in the plan done with unit tests, each approved by <code>review</code>.</p><small>Evidence: plan tasks and card history</small></div></li>
+  <li><span class="sn">3</span><div><strong>Code review</strong> <code>/check</code><p><code>review</code> approves; <code>sec</code> finds no Critical or High issue on OWASP Top 10, OWASP API Security Top 10, secrets, or CVEs; no restricted or unknown license that is not accepted; SBOM generated.</p><small>Evidence: <code>REVIEW-&lt;ID&gt;.md</code>, <code>SBOM-&lt;ID&gt;.cdx.json</code></small></div></li>
+  <li><span class="sn">4</span><div><strong>QA</strong> <code>/feature</code> writes test cases · <code>/qa</code> runs them<p>Every AC has test cases; <code>tester</code> runs them on the reviewed code and the result is <code>PASS</code>.</p><small>Evidence: <code>TESTPLAN-&lt;ID&gt;.md</code>, <code>REPORT-&lt;ID&gt;.md</code></small></div></li>
+</ol>
+<ul class="plain">
+  <li>Evidence is current only for the code it was produced on. Stages 3 and 4 run with all application code committed and record the commit SHA. If any file other than tests and documents changes after that commit, the stage runs again.</li>
+  <li>A bug found in stage 4 goes back to stage 2, then stages 3 and 4 run again.</li>
+  <li><code>/handover</code> checks the evidence of all four stages against the current code. If anything is missing or out of date, it names the stage and the command to run, and stops.</li>
+</ul>
 <div class="gate"><strong>A GATE is a full stop.</strong> Do not continue until the user answers explicitly.</div>
 <div class="table-wrap"><table>
 <thead><tr><th>GATE</th><th>Stop when</th><th>Continue when</th></tr></thead>
@@ -258,7 +280,7 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 <tr><td class="k">G0 Adoption</td><td><code>/adopt</code> presented findings and Checkpoints</td><td>All Checkpoints answered, apply plan approved</td></tr>
 <tr><td class="k">G1 Plan</td><td><code>/feature</code> summarized plan, design, test plan</td><td>Explicit approval ("อนุมัติ" or "approve"). <code>/implement</code> alone is not approval</td></tr>
 <tr><td class="k">G2 Deploy files</td><td><code>devops</code> created deploy files for the first time</td><td>File list approved</td></tr>
-<tr><td class="k">G3 Code handover</td><td><code>/check</code> passed</td><td>Claude stops. A developer reviews the diff and pushes</td></tr>
+<tr><td class="k">G3 Code handover</td><td><code>/handover</code> confirmed all four stages</td><td>Claude stops. A developer reviews the diff and pushes</td></tr>
 <tr><td class="k">G4 UAT handover</td><td><code>/deploy uat</code> built bundle and runbook</td><td>Claude stops. A developer deploys</td></tr>
 </tbody></table></div>
 <ul class="plain">
@@ -294,9 +316,9 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 
 <h3>Statuses</h3>
 <div class="status" aria-label="Ticket statuses in order">
-  <span>planned</span><i>→</i><span>approved</span><i>→</i><span>in-dev</span><i>→</i><span>qa</span><i>→</i><span>sit</span><i>→</i><span>uat</span><i>→</i><span>done</span><i>plus</i><span>cancelled</span>
+  <span>planned</span><i>→</i><span>approved</span><i>→</i><span>in-dev</span><i>→</i><span>review</span><i>→</i><span>qa</span><i>→</i><span>ready</span><i>→</i><span>sit</span><i>→</i><span>uat</span><i>→</i><span>done</span><i>plus</i><span>cancelled</span>
 </div>
-<p>Update card and register together and add a history line.</p>
+<p>Update card and register together and add a history line. <code>review</code> is set by <code>/check</code>, <code>qa</code> by <code>/qa</code>, <code>ready</code> by <code>/handover</code> at G3.</p>
 <ul class="plain">
   <li><code>sit</code>: set by <code>/deploy sit</code> for tickets in that version (under the version in <code>CHANGELOG.md</code>, or as the user confirms).</li>
   <li><code>uat</code>: only when the user reports the developer deployed that version.</li>
@@ -317,6 +339,7 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 <tr><td>Architecture, ADRs, designs</td><td><code>docs/design/ARCHITECTURE.md</code><br><code>docs/design/ADR-&lt;NNN&gt;-&lt;slug&gt;.md</code><br><code>docs/design/DESIGN-&lt;ID&gt;.md</code></td><td><code>arch</code></td></tr>
 <tr><td>Security requirements</td><td><code>docs/design/SECURITY-&lt;ID&gt;.md</code></td><td>main session, from <code>sec</code></td></tr>
 <tr><td>Test plan, test report</td><td><code>docs/qa/TESTPLAN-&lt;ID&gt;.md</code><br><code>docs/qa/REPORT-&lt;ID&gt;.md</code></td><td><code>qaplan</code>, <code>tester</code></td></tr>
+<tr><td>Code review record, SBOM</td><td><code>docs/review/REVIEW-&lt;ID&gt;.md</code><br><code>docs/review/SBOM-&lt;ID&gt;.cdx.json</code></td><td>main session, from <code>review</code> and <code>sec</code></td></tr>
 <tr><td>Debug report</td><td><code>docs/debug/DEBUG-&lt;ID&gt;.md</code></td><td><code>debug</code></td></tr>
 <tr><td>Deploy files</td><td><code>deploy/**</code></td><td><code>devops</code></td></tr>
 <tr><td>Ops docs, license register</td><td><code>docs/ops/**</code><br><code>docs/ops/LICENSE-REGISTER.md</code></td><td><code>doc</code> (<code>dev</code> for the register)</td></tr>
@@ -333,6 +356,8 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
   <li>Latest stable version with no unpatched High or Critical CVE, verified from a real source. Never guess a version.</li>
   <li>Libraries need a free license allowing commercial use (MIT, Apache-2.0, BSD, and similar).</li>
   <li>GPL, AGPL, LGPL, BSL, SSPL, non-commercial, or unclear: ask first, and always mark ⚠ in the register.</li>
+  <li>Restricted licenses: a dependency, direct or transitive as listed in the SBOM, with one of these licenses or with no identified license fails stage 3 unless the license register marks it ⚠ with the user's acceptance and date.</li>
+  <li>SBOM: CycloneDX JSON, generated with the <code>SBOM command</code> recorded in PROJECT.md. The tool and its version are chosen and verified like any library. If the command is <code>TBD</code>, stage 3 cannot pass.</li>
   <li>Record every added or upgraded library in the license register in the same work.</li>
 </ul>
 </section>
@@ -417,7 +442,7 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
     <li>Never <code>git push</code>, change remotes, or write through <code>glab</code>, the GitLab API, or a GitLab MCP server.</li>
     <li>Never create, approve, or merge MRs; never create tags or releases; never trigger, retry, or cancel pipelines. Never hold a GitLab token.</li>
     <li><code>review</code> and <code>sec</code> are a pre-check, not the developer's review. Never claim a person reviewed the code.</li>
-    <li>At G3, hand over the branch, changed files, <code>/check</code> result, and MR text. The developer reads the diff and pushes.</li>
+    <li>At G3, hand over the branch, changed files, the <code>/handover</code> stage summary, and MR text. The developer reads the diff and pushes.</li>
   </ul>
   <h3>13.2 Access is scoped to one project</h3>
   <ul>

@@ -154,25 +154,26 @@ dl.faq dd{margin:4px 0 0;max-width:70ch}
 <nav class="toc" aria-label="สารบัญ">
   <p>สารบัญ</p>
   <ol>
-    <li><a href="#s1"><span>1</span>10 หลักใช้ Claude ให้คุ้ม</a></li>
-    <li><a href="#s2"><span>2</span>ตั้งค่าครั้งแรก</a></li>
-    <li><a href="#s3"><span>3</span>คำสั่งประจำวัน</a></li>
-    <li><a href="#s4"><span>4</span>สูตรงานแต่ละแบบ</a></li>
-    <li><a href="#s5"><span>5</span>สั่งงานให้ได้ผล</a></li>
-    <li><a href="#s6"><span>6</span>สิ่งที่ Dev ต้องทำเอง</a></li>
-    <li><a href="#s7"><span>7</span>ประหยัด context</a></li>
-    <li><a href="#s8"><span>8</span>ความปลอดภัย</a></li>
-    <li><a href="#s9"><span>9</span>Checklist ก่อน push</a></li>
-    <li><a href="#s10"><span>10</span>ปัญหาที่เจอบ่อย</a></li>
+    <li><a href="#s1"><span>1</span>4 ขั้นก่อนส่งงาน</a></li>
+    <li><a href="#s2"><span>2</span>10 หลักใช้ Claude ให้คุ้ม</a></li>
+    <li><a href="#s3"><span>3</span>ตั้งค่าครั้งแรก</a></li>
+    <li><a href="#s4"><span>4</span>คำสั่งประจำวัน</a></li>
+    <li><a href="#s5"><span>5</span>สูตรงานแต่ละแบบ</a></li>
+    <li><a href="#s6"><span>6</span>สั่งงานให้ได้ผล</a></li>
+    <li><a href="#s7"><span>7</span>สิ่งที่ Dev ต้องทำเอง</a></li>
+    <li><a href="#s8"><span>8</span>ประหยัด context</a></li>
+    <li><a href="#s9"><span>9</span>ความปลอดภัย</a></li>
+    <li><a href="#s10"><span>10</span>Checklist ก่อน push</a></li>
+    <li><a href="#s11"><span>11</span>ปัญหาที่เจอบ่อย</a></li>
   </ol>
 </nav>
 
 <main>
 <header class="hero">
   <h1>Claude Dev Guide Book</h1>
-  <p class="lead">Claude ทำงานได้ดีที่สุดเมื่อคุณวางแผนก่อน ส่งงานเป็นชิ้นเล็กที่มี ticket ชัดเจน และตรวจผลด้วยตัวเองที่ทุก GATE ส่วน Claude รับหน้าที่วางแผน เขียนโค้ด ทดสอบ และเตรียม bundle ส่วนคุณเป็นคนอนุมัติ review diff push และ deploy UAT</p>
+  <p class="lead">Claude ทำงานได้ดีที่สุดเมื่อคุณวางแผนก่อน ส่งงานเป็นชิ้นเล็กที่มี ticket ชัดเจน และตรวจผลด้วยตัวเองที่ทุก GATE ส่วน Claude รับหน้าที่วางแผน เขียนโค้ด ทดสอบ และเตรียม bundle ส่วนคุณเป็นคนอนุมัติ review diff push และ deploy UAT ทุก ticket ต้องผ่าน 4 ขั้น คือ Design, Dev, Code review และ QA ก่อนส่งงาน</p>
   <ul class="facts">
-    <li>อ้างอิง: <code>dev-team-kit v3</code></li>
+    <li>อ้างอิง: <code>dev-team-kit v4</code></li>
     <li>กฎทีม: <code>.claude/rules/dev-team.md</code></li>
     <li>โปรไฟล์โปรเจกต์: <code>.claude/dev-team/PROJECT.md</code></li>
   </ul>
@@ -180,39 +181,64 @@ dl.faq dd{margin:4px 0 0;max-width:70ch}
   <div class="board" role="table" aria-label="ใครทำอะไรในแต่ละช่วง">
     <div class="hd corner"></div>
     <div class="stage">
-      <div class="hd">วางแผน<small>/feature</small></div>
-      <div class="c r1"><code>plan</code> → <code>arch</code> → <code>qaplan</code> เขียน ticket, plan, design, test plan</div>
-      <div class="c r2">อ่าน plan กับ AC ให้ละเอียด แล้วพิมพ์ “อนุมัติ” <br><span class="g">G1</span></div>
+      <div class="hd">1 Design<small>/feature</small></div>
+      <div class="c r1"><code>plan</code> → <code>arch</code> → <code>qaplan</code>: plan, design ใหม่หรือยืนยัน design เดิม, test case</div>
+      <div class="c r2">อ่าน plan, AC, design แล้วพิมพ์ “อนุมัติ” <br><span class="g">G1</span></div>
     </div>
     <div class="stage">
-      <div class="hd">สร้าง<small>/implement</small></div>
+      <div class="hd">2 Dev<small>/implement</small></div>
       <div class="c r1"><code>dev</code> เขียนโค้ดและ unit test ทีละ task, <code>review</code> ตรวจ (สูงสุด 3 รอบ)</div>
-      <div class="c r2">ตอบคำถามและ Checkpoint ที่ Claude ถาม, ดู diff ระหว่างทาง</div>
+      <div class="c r2">ตอบคำถามและ Checkpoint, ดู diff ระหว่างทาง</div>
     </div>
     <div class="stage">
-      <div class="hd">ตรวจ<small>/qa · /check</small></div>
-      <div class="c r1"><code>tester</code> รัน test, <code>review</code> + <code>sec</code> ตรวจ diff ทั้ง branch</div>
-      <div class="c r2">เลือกว่าจะให้ <code>dev</code> แก้เลยหรือให้ <code>debug</code> หาสาเหตุก่อน</div>
+      <div class="hd">3 Code review<small>/check</small></div>
+      <div class="c r1"><code>review</code> + <code>sec</code>: OWASP, secret, CVE, license ต้องห้าม, สร้าง SBOM</div>
+      <div class="c r2">Commit โค้ดในเครื่องก่อน, ตัดสินใจเรื่อง license ⚠</div>
     </div>
     <div class="stage">
-      <div class="hd">ส่งมอบโค้ด<small>G3</small></div>
-      <div class="c r1">หยุด และส่ง branch, ไฟล์ที่แก้, ผล /check และข้อความ MR</div>
+      <div class="hd">4 QA<small>/qa</small></div>
+      <div class="c r1"><code>tester</code> รัน test case บนโค้ดที่ผ่าน review แล้ว ได้ test report</div>
+      <div class="c r2">เลือกว่า bug ให้ <code>dev</code> แก้หรือ <code>debug</code> ก่อน, ทดสอบ manual ที่ระบุ</div>
+    </div>
+    <div class="stage">
+      <div class="hd">ส่งงาน<small>/handover</small></div>
+      <div class="c r1">ตรวจหลักฐานครบ 4 ขั้น แล้วหยุด ส่ง branch และข้อความ MR</div>
       <div class="c r2">Review diff ด้วยตัวเอง แล้ว push และเปิด MR <br><span class="g">G3</span></div>
-    </div>
-    <div class="stage">
-      <div class="hd">Deploy<small>/deploy</small></div>
-      <div class="c r1">SIT: รันบนเครื่องคุณ. UAT/PROD: สร้าง bundle + runbook เท่านั้น</div>
-      <div class="c r2">Deploy UAT ตาม runbook, ส่ง log เป็นไฟล์ถ้ามีปัญหา <br><span class="g">G4</span></div>
     </div>
     <div class="lane r1" style="grid-row:2;grid-column:1">Claude</div>
     <div class="lane r2" style="grid-row:3;grid-column:1">คุณ (Dev)<small>คนตัดสินใจ</small></div>
   </div>
-  <p class="legend"><span class="g">G</span> คือ GATE: Claude หยุดรอจนกว่าคุณจะตอบชัดเจน ข้ามไม่ได้แม้จะสั่ง</p>
+  <p class="legend"><span class="g">G</span> คือ GATE: Claude หยุดรอจนกว่าคุณจะตอบชัดเจน ข้ามไม่ได้แม้จะสั่ง หลังส่งงานแล้วจึง <code>/deploy</code> (ดูหัวข้อ 5)</p>
 </header>
 
-<!-- 1 -->
+<!-- stages -->
 <section>
-<h2 id="s1"><span class="n">1</span>10 หลักใช้ Claude ให้คุ้มที่สุด</h2>
+<h2 id="s1"><span class="n">1</span>4 ขั้นที่ต้องผ่านก่อนส่งงาน</h2>
+<p>นโยบายทีม: ทุก ticket ต้องผ่านครบ 4 ขั้นตามลำดับก่อนส่งงาน (G3) ข้ามไม่ได้ ไม่ว่าจะสั่งในแชท ตอบ Checkpoint หรือเขียนใน PROJECT.md <code>/handover</code> จะเปิดดูหลักฐานของทุกขั้น ไม่ได้ดูแค่สถานะ</p>
+<div class="table-wrap"><table>
+<thead><tr><th>ขั้น</th><th>คำสั่ง</th><th>ผ่านเมื่อ</th><th>หลักฐาน</th></tr></thead>
+<tbody>
+<tr><td><strong>1 Design</strong></td><td><code>/feature</code></td><td><code>arch</code> เขียน design ใหม่ หรือยืนยันว่าเอกสาร design ที่มีอยู่ครอบคลุมทุก AC แล้ว (ถ้าครบ เขียนแค่ตาราง AC → เอกสารเดิม แล้วผ่านได้เลย) bug ที่ไม่เปลี่ยน API, data model หรือ design บันทึก <code>Design: no change</code> พร้อมเหตุผล</td><td><code>DESIGN-&lt;ID&gt;.md</code></td></tr>
+<tr><td><strong>2 Dev</strong></td><td><code>/implement</code>, <code>/bugfix</code></td><td>ทุก task ใน plan เสร็จพร้อม unit test และ <code>review</code> อนุมัติทุก task</td><td>task ใน plan, history ใน card</td></tr>
+<tr><td><strong>3 Code review</strong></td><td><code>/check</code></td><td><code>review</code> ได้ <code>APPROVED</code>, <code>sec</code> ไม่ <code>FAIL</code> ในเรื่อง OWASP Top 10, OWASP API Security Top 10, secret และ CVE, ไม่มี license ต้องห้ามหรือไม่ระบุ license และสร้าง SBOM แล้ว</td><td><code>REVIEW-&lt;ID&gt;.md</code><br><code>SBOM-&lt;ID&gt;.cdx.json</code></td></tr>
+<tr><td><strong>4 QA</strong></td><td><code>/feature</code> เขียน test case<br><code>/qa</code> รัน test</td><td>ทุก AC มี test case และ <code>tester</code> รันบนโค้ดที่ผ่านขั้น 3 แล้วได้ <code>PASS</code> ตามเกณฑ์ใน test plan</td><td><code>TESTPLAN-&lt;ID&gt;.md</code><br><code>REPORT-&lt;ID&gt;.md</code></td></tr>
+</tbody></table></div>
+
+<h3>หลักฐานต้องเป็นของโค้ดล่าสุด</h3>
+<ul class="plain">
+  <li>ขั้น 3 และ 4 ต้อง commit โค้ดในเครื่องก่อนรัน และบันทึก commit SHA ไว้ในหลักฐาน</li>
+  <li>ถ้าแก้ไฟล์อื่นนอกจาก test หรือเอกสารหลังจากนั้น ต้องรันขั้นนั้นใหม่</li>
+  <li>เจอ bug ในขั้น 4: กลับไปขั้น 2 ให้ <code>dev</code> แก้ แล้วรัน <code>/check</code> และ <code>/qa</code> ใหม่</li>
+</ul>
+
+<h3>License ที่ห้ามใช้ (ตรวจจาก SBOM ทั้ง direct และ transitive)</h3>
+<p>GPL, AGPL, LGPL, BSL, SSPL, license ห้ามใช้เชิงพาณิชย์ และ library ที่ไม่ระบุ license ทำให้ขั้น 3 ไม่ผ่าน เว้นแต่ได้รับการยอมรับแล้วและมีเครื่องหมาย ⚠ พร้อมวันที่ใน <code>LICENSE-REGISTER.md</code></p>
+<div class="note"><strong>ก่อนใช้ <code>/check</code> ครั้งแรก</strong> ต้องมี <code>SBOM command</code> (CycloneDX JSON) ใน PROJECT.md และติดตั้ง tool นั้นในเครื่อง ถ้ายังเป็น <code>TBD</code> ขั้น 3 จะไม่ผ่าน ให้ <code>arch</code> เสนอ tool ที่ตรวจ version และ license แล้ว</div>
+</section>
+
+<!-- 2 -->
+<section>
+<h2 id="s2"><span class="n">2</span>10 หลักใช้ Claude ให้คุ้มที่สุด</h2>
 <p>ถ้าอ่านแค่ส่วนเดียว ให้อ่านส่วนนี้</p>
 <ol class="rank">
   <li><div><strong>แผนที่ดีคุ้มกว่าโค้ดที่เร็ว</strong>ใช้เวลาที่ G1 อ่าน plan, AC และ design ให้ครบ การแก้ AC หนึ่งบรรทัดตอนนี้ถูกกว่าการแก้โค้ดสิบไฟล์ทีหลัง ถ้าอะไรไม่ตรงใจ ให้บอกให้แก้แล้วรอสรุปใหม่</div></li>
@@ -230,7 +256,7 @@ dl.faq dd{margin:4px 0 0;max-width:70ch}
 
 <!-- 2 -->
 <section>
-<h2 id="s2"><span class="n">2</span>ตั้งค่าครั้งแรก (ทำครั้งเดียวต่อโปรเจกต์)</h2>
+<h2 id="s3"><span class="n">3</span>ตั้งค่าครั้งแรก (ทำครั้งเดียวต่อโปรเจกต์)</h2>
 <h3>1. ติดตั้ง kit โดยไม่ทับไฟล์เดิม</h3>
 <pre class="block">unzip -n claude-dev-team.zip -d /path/to/project</pre>
 <p class="muted">บน Windows ให้ใช้ Git Bash, WSL หรือ 7-Zip แล้วเลือก “Skip” ห้ามแตกไฟล์ด้วย Windows Explorer เพราะจะถามให้ทับไฟล์</p>
@@ -256,15 +282,16 @@ dl.faq dd{margin:4px 0 0;max-width:70ch}
 
 <!-- 3 -->
 <section>
-<h2 id="s3"><span class="n">3</span>คำสั่งประจำวัน</h2>
+<h2 id="s4"><span class="n">4</span>คำสั่งประจำวัน</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>คำสั่ง</th><th>ใช้เมื่อ</th><th>Claude หยุดรอคุณที่</th></tr></thead>
 <tbody>
-<tr><td><code>/feature [ID] &lt;requirement&gt;</code></td><td>เริ่ม feature ใหม่ หรือเปลี่ยน requirement ของ ticket ที่ยังไม่เสร็จ</td><td>G1: สรุป plan, design, test plan</td></tr>
-<tr><td><code>/implement &lt;ID&gt; [task n]</code></td><td>หลังอนุมัติ G1 แล้ว</td><td>เมื่อมี Checkpoint, license ⚠, หรือ review ไม่ผ่าน 3 รอบ</td></tr>
+<tr><td><code>/feature [ID] &lt;requirement&gt;</code></td><td>ขั้น 1 Design: เริ่ม feature ใหม่ หรือเปลี่ยน requirement ของ ticket ที่ยังไม่เสร็จ</td><td>G1: สรุป plan, design, test case</td></tr>
+<tr><td><code>/implement &lt;ID&gt; [task n]</code></td><td>ขั้น 2 Dev: หลังอนุมัติ G1 แล้ว</td><td>เมื่อมี Checkpoint, license ⚠, หรือ review ไม่ผ่าน 3 รอบ</td></tr>
 <tr><td><code>/bugfix [ID] &lt;อาการ&gt;</code></td><td>แก้ bug (failing test ก่อน แล้วค่อยแก้)</td><td>ถ้าข้อมูลไม่พอ reproduce หรือมีหลายทางแก้</td></tr>
-<tr><td><code>/qa &lt;ID&gt;</code></td><td>โค้ดของ ticket เสร็จแล้ว ต้องการ integration/API/E2E test</td><td>เมื่อเจอ bug: ให้เลือก <code>dev</code> แก้ หรือ <code>debug</code> ก่อน</td></tr>
-<tr><td><code>/check [ID]</code></td><td>ก่อนส่งมอบโค้ด</td><td>G3: ส่งต่อให้คุณ review และ push</td></tr>
+<tr><td><code>/check [ID]</code></td><td>ขั้น 3 Code review: review, OWASP, secret, CVE, license, SBOM</td><td>เมื่อโค้ดยังไม่ commit, SBOM command เป็น TBD หรือมีจุดที่ต้องแก้</td></tr>
+<tr><td><code>/qa &lt;ID&gt;</code></td><td>ขั้น 4 QA: รัน test case บนโค้ดที่ผ่านขั้น 3</td><td>เมื่อเจอ bug: ให้เลือก <code>dev</code> แก้ หรือ <code>debug</code> ก่อน</td></tr>
+<tr><td><code>/handover [ID]</code></td><td>ตรวจหลักฐานครบ 4 ขั้น แล้วส่งงาน</td><td>G3: ส่งต่อให้คุณ review และ push</td></tr>
 <tr><td><code>/deploy sit &lt;version&gt;</code></td><td>รันบนเครื่องตัวเองด้วย docker compose</td><td>G2 ครั้งแรกที่สร้างไฟล์ deploy</td></tr>
 <tr><td><code>/deploy uat &lt;version&gt;</code></td><td>เตรียม bundle + runbook สำหรับ UAT</td><td>G4: คุณ deploy เอง</td></tr>
 <tr><td><code>/deploy prod &lt;version&gt;</code></td><td>เตรียม bundle + checklist ให้ทีม operations</td><td>จบที่การส่งมอบ</td></tr>
@@ -295,11 +322,11 @@ dl.faq dd{margin:4px 0 0;max-width:70ch}
 
 <!-- 4 -->
 <section>
-<h2 id="s4"><span class="n">4</span>สูตรงานแต่ละแบบ</h2>
+<h2 id="s5"><span class="n">5</span>สูตรงานแต่ละแบบ</h2>
 <p>กดเปิดดูทีละสูตร ตัวอย่างใช้ <code>HRLEAVE</code> เป็น PROJECT_KEY</p>
 
 <details class="recipe" open>
-<summary>Feature ใหม่ <span>/feature → G1 → /implement → /qa → /check</span></summary>
+<summary>Feature ใหม่ <span>/feature → G1 → /implement → /check → /qa → /handover</span></summary>
 <div class="body">
 <pre class="block">/feature เพิ่ม API ยื่นใบลาแบบครึ่งวัน
 - ใบลาครึ่งวันเลือกได้ เช้า/บ่าย
@@ -309,7 +336,7 @@ dl.faq dd{margin:4px 0 0;max-width:70ch}
 <ol class="plain">
   <li>Claude ค้น ticket ที่ใกล้เคียงแล้วถามว่าจะใช้ ticket ไหน หรือเปิดใหม่</li>
   <li>อ่านสรุปที่ G1 แล้วตอบ <code>อนุมัติ</code> หรือบอกสิ่งที่ต้องแก้</li>
-  <li><code>/implement HRLEAVE-012</code> → <code>/qa HRLEAVE-012</code> → <code>/check HRLEAVE-012</code></li>
+  <li><code>/implement HRLEAVE-012</code> → <code>/check HRLEAVE-012</code> → <code>/qa HRLEAVE-012</code> → <code>/handover HRLEAVE-012</code></li>
   <li>review diff เอง แล้ว push และเปิด MR โดยใช้ข้อความ MR ที่ <code>doc</code> เตรียมให้</li>
 </ol>
 </div>
@@ -323,14 +350,14 @@ dl.faq dd{margin:4px 0 0;max-width:70ch}
 คาดหวัง: บันทึกสำเร็จ
 ที่เกิดขึ้น: HTTP 500
 log: logs/app-2026-12-01.log</pre>
-<p>Bug หลัง release จะได้ ticket ใหม่ที่ Related ไปยัง ticket เดิม ถ้าสาเหตุไม่ชัด, เกิดเป็นบางครั้ง หรือเกี่ยวกับ concurrency/performance Claude จะส่ง <code>debug</code> ก่อน และถามคุณถ้าความมั่นใจไม่สูง</p>
+<p>Bug หลัง release จะได้ ticket ใหม่ที่ Related ไปยัง ticket เดิม ถ้าสาเหตุไม่ชัด, เกิดเป็นบางครั้ง หรือเกี่ยวกับ concurrency/performance Claude จะส่ง <code>debug</code> ก่อน และถามคุณถ้าความมั่นใจไม่สูง หลังแก้เสร็จ <code>qaplan</code> เพิ่ม test case ของ bug แล้วต่อด้วย <code>/check</code> → <code>/qa</code> → <code>/handover</code> เหมือน feature</p>
 </div>
 </details>
 
 <details class="recipe">
 <summary>Bug ที่เจอระหว่าง QA <span>ใช้ ID เดิม</span></summary>
 <div class="body">
-<p>อยู่ใน <code>/qa</code> อยู่แล้ว Claude จะแสดงรายการ bug และให้เลือกว่า <code>dev</code> แก้เลย หรือ <code>debug</code> หาสาเหตุก่อน จากนั้น <code>tester</code> รันซ้ำเฉพาะ test ที่ fail และ regression ที่เกี่ยวข้อง</p>
+<p>อยู่ใน <code>/qa</code> อยู่แล้ว Claude จะแสดงรายการ bug และให้เลือกว่า <code>dev</code> แก้เลย หรือ <code>debug</code> หาสาเหตุก่อน เมื่อแก้แล้วโค้ดเปลี่ยน จึงต้องรัน <code>/check</code> ใหม่ก่อน แล้ว <code>tester</code> รันซ้ำ test ที่ fail และ regression ที่เกี่ยวข้อง</p>
 </div>
 </details>
 
@@ -368,7 +395,7 @@ log: logs/app-2026-12-01.log</pre>
 
 <!-- 5 -->
 <section>
-<h2 id="s5"><span class="n">5</span>สั่งงานให้ได้ผลในรอบเดียว</h2>
+<h2 id="s6"><span class="n">6</span>สั่งงานให้ได้ผลในรอบเดียว</h2>
 <p>คำสั่งที่ดีบอก 4 อย่าง: <strong>เป้าหมาย</strong>, <strong>ตำแหน่งในโค้ด</strong>, <strong>ข้อจำกัด</strong>, และ <strong>เกณฑ์ว่าเสร็จ</strong></p>
 <div class="grid2">
   <div class="panel bad">
@@ -407,7 +434,7 @@ error เริ่มประมาณ 14:32</pre>
 
 <!-- 6 -->
 <section>
-<h2 id="s6"><span class="n">6</span>สิ่งที่ Dev ต้องทำเอง</h2>
+<h2 id="s7"><span class="n">7</span>สิ่งที่ Dev ต้องทำเอง</h2>
 <p>นี่คือนโยบายบริษัท (rules section 13) ไม่มีใครผ่อนผันได้ ทั้ง PROJECT.md, Checkpoint หรือคำสั่งในแชท</p>
 <div class="table-wrap"><table>
 <thead><tr><th>เรื่อง</th><th>Claude ทำ</th><th>คุณทำ</th></tr></thead>
@@ -424,7 +451,7 @@ error เริ่มประมาณ 14:32</pre>
 
 <!-- 7 -->
 <section>
-<h2 id="s7"><span class="n">7</span>ประหยัด context และ token</h2>
+<h2 id="s8"><span class="n">8</span>ประหยัด context และ token</h2>
 <ul class="plain">
   <li><code>/clear</code> ทุกครั้งที่เปลี่ยน ticket ข้อมูลที่ต้องจำอยู่ในไฟล์ ticket, plan, PROJECT.md อยู่แล้ว</li>
   <li><code>/compact</code> เมื่อ session ยาว หรือเมื่อ <code>/context</code> บอกว่าใกล้เต็ม</li>
@@ -437,7 +464,7 @@ error เริ่มประมาณ 14:32</pre>
 
 <!-- 8 -->
 <section>
-<h2 id="s8"><span class="n">8</span>ความปลอดภัย</h2>
+<h2 id="s9"><span class="n">9</span>ความปลอดภัย</h2>
 <div class="fixed">
   <h3>ห้ามเด็ดขาด</h3>
   <ul>
@@ -458,12 +485,13 @@ error เริ่มประมาณ 14:32</pre>
 
 <!-- 9 -->
 <section>
-<h2 id="s9"><span class="n">9</span>Checklist ก่อน push (G3)</h2>
+<h2 id="s10"><span class="n">10</span>Checklist ก่อน push (G3)</h2>
 <ul class="check">
-  <li><span><code>/check</code> ได้ <code>APPROVED</code> และ <code>sec</code> ไม่ได้ <code>FAIL</code></span></li>
+  <li><span><code>/handover</code> แสดงว่าผ่านครบ 4 ขั้น (Design, Dev, Code review, QA) สำหรับ commit ปัจจุบัน</span></li>
+  <li><span>เปิดดู <code>REVIEW-&lt;ID&gt;.md</code>, <code>SBOM-&lt;ID&gt;.cdx.json</code> และ <code>REPORT-&lt;ID&gt;.md</code> ด้วยตัวเอง</span></li>
   <li><span>อ่าน diff ทุกไฟล์ด้วยตัวเอง ไม่ใช่อ่านแค่สรุปของ Claude</span></li>
   <li><span>ไม่มีไฟล์ที่อยู่นอกขอบเขต ticket ติดมา</span></li>
-  <li><span>ทุก AC มีโค้ดและ test รองรับ (ดูหัวข้อ “ACs with no code or no test” ในผล /check)</span></li>
+  <li><span>ทุก AC มีโค้ดและ test รองรับ (ดูหัวข้อ “ACs with no code or no test” ในผล <code>/check</code>)</span></li>
   <li><span>ไม่มี secret, ค่า config จริง หรือข้อมูลส่วนบุคคลใน diff</span></li>
   <li><span>Library ที่เพิ่มอยู่ใน <code>LICENSE-REGISTER.md</code></span></li>
   <li><span>Branch ชื่อ <code>feature/&lt;ID&gt;-&lt;slug&gt;</code> หรือ <code>bugfix/&lt;ID&gt;-&lt;slug&gt;</code>, commit ขึ้นต้นด้วย ticket ID</span></li>
@@ -473,7 +501,7 @@ error เริ่มประมาณ 14:32</pre>
 
 <!-- 10 -->
 <section>
-<h2 id="s10"><span class="n">10</span>ปัญหาที่เจอบ่อย</h2>
+<h2 id="s11"><span class="n">11</span>ปัญหาที่เจอบ่อย</h2>
 <dl class="faq">
   <dt>Claude บอกให้รัน <code>/adopt</code> หรือ <code>/kickoff</code></dt>
   <dd>โปรเจกต์ยังไม่เปิดใช้กฎทีม (PROJECT.md ไม่มี หรือ Status ไม่ใช่ <code>applied</code>) รันคำสั่งตามประเภทโปรเจกต์ก่อน</dd>
@@ -485,6 +513,12 @@ error เริ่มประมาณ 14:32</pre>
   <dd>ฝั่งที่ merge ทีหลังเปลี่ยนเลข ป้องกันโดย sync base branch ก่อนเปิด ticket ใหม่ทุกครั้ง</dd>
   <dt>Claude ตอบยาวหรือเริ่มสับสนเรื่องงานก่อนหน้า</dt>
   <dd>context เต็มหรือปนกัน ใช้ <code>/compact</code> หรือ <code>/clear</code> แล้วเริ่มใหม่ด้วย ticket ID</dd>
+  <dt><code>/handover</code> บอกว่าขั้น 3 หรือ 4 out of date</dt>
+  <dd>มีการแก้ไฟล์ที่ไม่ใช่ test หรือเอกสารหลังจากรันขั้นนั้น ให้รัน <code>/check</code> แล้ว <code>/qa</code> ใหม่</dd>
+  <dt><code>/check</code> บอกว่า SBOM command เป็น TBD</dt>
+  <dd>โปรเจกต์ยังไม่ได้เลือก tool สร้าง SBOM ให้ <code>arch</code> เสนอ tool ที่ตรวจ version และ license แล้ว ตอบ Checkpoint และติดตั้ง tool ในเครื่อง</dd>
+  <dt><code>sec</code> FAIL เพราะ license</dt>
+  <dd>เปลี่ยนไปใช้ library ที่ license อนุญาต หรือถ้าจำเป็นจริง ให้ผู้มีอำนาจยอมรับ แล้วบันทึก ⚠ พร้อมวันที่ใน license register</dd>
   <dt>อยากปิดกฎทีมชั่วคราว</dt>
   <dd>ตั้ง <code>Status: pending</code> ใน PROJECT.md นโยบายบริษัท (section 13) ยังมีผลอยู่</dd>
 </dl>
