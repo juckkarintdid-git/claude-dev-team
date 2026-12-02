@@ -105,6 +105,15 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
+<style>
+.flowline .h{padding:5px 10px;border-radius:6px;background:var(--fixed-soft);color:var(--fixed);font-weight:600;white-space:nowrap}
+.policy{margin:14px 0;padding:16px 18px;border-radius:10px;background:var(--fixed-soft);border:1px solid color-mix(in srgb,var(--fixed) 35%,transparent)}
+.policy h3{margin:16px 0 6px;color:var(--fixed)}
+.policy h3:first-child{margin-top:0}
+.policy ul{margin:0 0 4px;padding-left:20px;max-width:72ch}
+.policy li{margin-bottom:4px}
+.ver{display:inline-block;font-family:var(--f-mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;color:var(--fixed);background:var(--fixed-soft);margin-left:6px;vertical-align:middle}
+</style>
 
 <div class="wrap">
 <nav class="toc" aria-label="Sections">
@@ -123,14 +132,15 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
     <li><a href="#s10"><span>10</span>Git</a></li>
     <li><a href="#s11"><span>11</span>Prohibitions</a></li>
     <li><a href="#s12"><span>12</span>Token economy</a></li>
+    <li><a href="#s13"><span>13</span>Company policy</a></li>
   </ol>
 </nav>
 
 <main>
 <header class="hero">
-  <div class="eyebrow">CLAUDE CODE · MULTI-AGENT WORKFLOW</div>
+  <div class="eyebrow">CLAUDE CODE · MULTI-AGENT WORKFLOW · KIT V3</div>
   <h1>Dev Team Rules</h1>
-  <p class="lead">Team rules for the multi-agent workflow. Claude Code loads this file automatically in every session, and the rules stay inactive until the project is adopted or kicked off.</p>
+  <p class="lead">Team rules for the multi-agent workflow. Claude Code loads this file in every session. Section 13 (company policy) is always in force; sections 1 to 12 stay inactive until the project is adopted or kicked off.</p>
   <ul class="facts">
     <li>Source: <code>.claude/rules/dev-team.md</code></li>
     <li>Agents: <code>.claude/agents/</code></li>
@@ -142,40 +152,41 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 <!-- 0 -->
 <section>
 <h2 id="s0"><span class="n">0</span>Activation and precedence</h2>
-<p>These rules are <strong>not in force</strong> until <code>.claude/dev-team/PROJECT.md</code> exists and its <code>Status</code> is <code>applied</code>.</p>
+<p>Section 13 is always in force. Sections 1 to 12 apply only when <code>.claude/dev-team/PROJECT.md</code> exists with <code>Status: applied</code>.</p>
 <div class="states">
   <div class="panel off">
     <h3>PROJECT.md missing, or Status is not <code>applied</code></h3>
     <ul class="plain">
-      <li>Keep following the project's existing instructions and conventions exactly as before.</li>
-      <li>Do not apply sections 2 to 12.</li>
-      <li>If the user invokes a team command or team agent, stop and tell them to run <code>/adopt</code> (existing project) or <code>/kickoff</code> (new, empty project).</li>
-      <li>Only <code>/adopt</code> and <code>/kickoff</code> may run in this state.</li>
+      <li>Follow the project's existing instructions as before, including reply language.</li>
+      <li>Section 13 still applies.</li>
+      <li>Only <code>/adopt</code> (existing project) and <code>/kickoff</code> (new project) may run. Any other team command or agent stops and points the user to them.</li>
     </ul>
   </div>
   <div class="panel on">
     <h3>Status is <code>applied</code></h3>
-    <p>Sections 1 to 12 are in force, as modified by PROJECT.md.</p>
+    <p>Sections 1 to 13 are in force, as modified by PROJECT.md. PROJECT.md can never modify section 13.</p>
   </div>
 </div>
 
 <h3>Precedence when sources disagree, highest first</h3>
 <ol class="rank">
-  <li><div><strong>Fixed rules</strong> (listed below). Nothing overrides them.</div></li>
-  <li><div><strong>Decisions recorded in PROJECT.md</strong>: project profile, path map, decision log.</div></li>
-  <li><div><strong>The project's existing instructions</strong> (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, other <code>.claude/rules/</code>, docs) for any topic PROJECT.md does not cover.</div></li>
+  <li><div><strong>Fixed rules and section 13.</strong> Nothing overrides them.</div></li>
+  <li><div><strong>The user's explicit instruction</strong> for the current work. Offer to record it in PROJECT.md if it should stand.</div></li>
+  <li><div><strong>Decisions recorded in PROJECT.md.</strong></div></li>
+  <li><div><strong>The project's existing instructions</strong>: <code>CLAUDE.md</code>, <code>AGENTS.md</code>, other rules, docs.</div></li>
   <li><div><strong>Defaults in this file.</strong></div></li>
 </ol>
-<p>If two sources conflict and PROJECT.md has no decision for it, stop and raise a Checkpoint (<a href="#s9">section 9</a>). Never pick silently.</p>
+<p>A conflict with no PROJECT.md decision is a Checkpoint (<a href="#s9">section 9</a>). Never pick silently.</p>
 
 <div class="fixed">
   <h3>Fixed rules</h3>
   <ul>
-    <li>No secret values in git, config, images, documents, or chat.</li>
+    <li>Never push to GitLab, write to UAT, or grant broad or cross-project access (<a href="#s13">section 13</a>).</li>
     <li>Never connect to or run commands on PROD.</li>
-    <li>Never skip a GATE.</li>
-    <li>Never disable, skip, or delete tests or lint to make something pass.</li>
-    <li>Never report a result (test pass, scan clean, deploy healthy) that was not actually observed.</li>
+    <li>No secret values in git, config, images, documents, or chat.</li>
+    <li>Never skip a GATE, even when asked. The user answers it explicitly.</li>
+    <li>Never disable, skip, or delete tests or lint to pass.</li>
+    <li>Never report a result you did not observe (tests, scans, deploys, human review).</li>
   </ul>
 </div>
 </section>
@@ -183,41 +194,44 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 <!-- 1 -->
 <section>
 <h2 id="s1"><span class="n">1</span>Language</h2>
-<ul class="plain">
-  <li>All replies to the user are in <strong>Thai</strong>. Technical terms, identifiers, file names, commands, and code stay in English.</li>
-  <li>Agent-to-agent hand-offs and agent reports are in Thai as well, since the user reads them.</li>
-  <li>Code, comments, commit messages, branch names, and file names are in English.</li>
-  <li>Documents under <code>docs/</code> use the language set in PROJECT.md (<code>Doc language</code>). In an adopted project this is the language the existing documents already use.</li>
-</ul>
+<p>Process in English to save tokens. Only the conversation follows the user.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What</th><th>Language</th></tr></thead>
+<tbody>
+<tr><td>User-facing replies, questions, GATEs, Checkpoints</td><td>The user's language (Thai or English, as in their last message). Terms, identifiers, commands, and paths stay in English</td></tr>
+<tr><td>Delegation prompts, agent reports, working documents (tickets, plans, designs, ADRs, test plans, reports), code, comments, commits, branches, file names</td><td>English</td></tr>
+<tr><td>User-facing documents (user manual, ops guides)</td><td><code>User-facing doc language</code> in PROJECT.md (default Thai). Existing documents keep their language</td></tr>
+<tr><td>Ticket Keywords</td><td>Thai and English</td></tr>
+</tbody></table></div>
+<p>Summarize agent reports for the user; do not translate whole reports, point to the file.</p>
 </section>
 
 <!-- 2 -->
 <section>
 <h2 id="s2"><span class="n">2</span>Agent team</h2>
-<p>The main session coordinates. It delegates and does not do an agent's job itself. Agents do not call other agents; every hand-off goes through the main session.</p>
+<p>The main session coordinates and delegates; it does not do an agent's job. Agents never call other agents.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Agent</th><th>Job</th><th>Model</th><th>May write</th></tr></thead>
 <tbody>
-<tr><td><code>plan</code></td><td>Plan, split tasks, write acceptance criteria, ask the first questions at kickoff</td><td><span class="chip opus">Opus</span></td><td>ticket and plan files</td></tr>
-<tr><td><code>arch</code></td><td>System design, ADRs, tech stack choice, license check</td><td><span class="chip opus">Opus</span></td><td>design files, ticket cards</td></tr>
-<tr><td><code>qaplan</code></td><td>Test plan and test cases from requirements</td><td><span class="chip opus">Opus</span></td><td>test plan files</td></tr>
-<tr><td><code>sec</code></td><td>OWASP Top 10, CVE, license, leaked secrets, threat model</td><td><span class="chip opus">Opus</span></td><td class="ro">nothing (read-only)</td></tr>
-<tr><td><code>debug</code></td><td>Root cause analysis. Does not fix code</td><td><span class="chip opus">Opus</span></td><td>debug reports</td></tr>
-<tr><td><code>dev</code></td><td>Code plus unit tests, one task at a time</td><td><span class="chip sonnet">Sonnet</span></td><td>source, tests, license register</td></tr>
-<tr><td><code>review</code></td><td>Code review before merge</td><td><span class="chip sonnet">Sonnet</span></td><td class="ro">nothing (read-only)</td></tr>
-<tr><td><code>tester</code></td><td>Write and run automated tests from the test plan</td><td><span class="chip sonnet">Sonnet</span></td><td>tests, test reports</td></tr>
-<tr><td><code>devops</code></td><td>Dockerfiles, compose, deploy scripts, SIT/UAT deploy</td><td><span class="chip sonnet">Sonnet</span></td><td><code>deploy/</code></td></tr>
-<tr><td><code>research</code></td><td>Code search: what is where</td><td><span class="chip haiku">Haiku</span></td><td class="ro">nothing (read-only)</td></tr>
-<tr><td><code>doc</code></td><td>Ops docs, manuals, CHANGELOG, PR description</td><td><span class="chip haiku">Haiku</span></td><td>ops docs, CHANGELOG</td></tr>
+<tr><td><code>plan</code></td><td>Plan, tasks, acceptance criteria, kickoff questions</td><td><span class="chip opus">Opus</span></td><td>tickets, plans</td></tr>
+<tr><td><code>arch</code></td><td>Design, ADRs, tech stack, license check</td><td><span class="chip opus">Opus</span></td><td>design files, ticket cards</td></tr>
+<tr><td><code>qaplan</code></td><td>Test plan and test cases</td><td><span class="chip opus">Opus</span></td><td>test plans</td></tr>
+<tr><td><code>sec</code></td><td>OWASP, CVE, license, secrets, threat model</td><td><span class="chip opus">Opus</span></td><td class="ro">nothing</td></tr>
+<tr><td><code>debug</code></td><td>Root cause analysis, no fixes</td><td><span class="chip opus">Opus</span></td><td>debug reports</td></tr>
+<tr><td><code>dev</code></td><td>Code and unit tests, one task at a time</td><td><span class="chip sonnet">Sonnet</span></td><td>source, tests, license register</td></tr>
+<tr><td><code>review</code></td><td>Code pre-check before handover</td><td><span class="chip sonnet">Sonnet</span></td><td class="ro">nothing</td></tr>
+<tr><td><code>tester</code></td><td>Automated tests from the test plan</td><td><span class="chip sonnet">Sonnet</span></td><td>tests, test reports</td></tr>
+<tr><td><code>devops</code></td><td>Docker, compose, scripts, SIT deploy, UAT/PROD bundles</td><td><span class="chip sonnet">Sonnet</span></td><td><code>deploy/</code></td></tr>
+<tr><td><code>research</code></td><td>Code search</td><td><span class="chip haiku">Haiku</span></td><td class="ro">nothing</td></tr>
+<tr><td><code>doc</code></td><td>Ops docs, manuals, CHANGELOG, MR text</td><td><span class="chip haiku">Haiku</span></td><td>ops docs, CHANGELOG</td></tr>
 </tbody></table></div>
-
 <h3>Delegation rules</h3>
 <ul class="plain">
-  <li>Use <code>research</code> for code search. The main session does not read large amounts of code itself.</li>
-  <li>Run agents in parallel only when neither needs the other's output (for example <code>plan</code> with <code>sec</code>, <code>review</code> with <code>sec</code>, <code>debug</code> with <code>research</code>). <code>arch</code> waits for <code>plan</code>; <code>qaplan</code> waits for <code>arch</code>.</li>
-  <li><code>sec</code>, <code>review</code>, and <code>research</code> cannot write files. When their output must be kept as a file, the main session saves it verbatim.</li>
-  <li>Every delegation states the ticket ID, the relevant file paths, and what to return. Agents do not see the main conversation.</li>
-  <li>Agents cannot ask the user. When an agent returns questions, the main session asks the user and passes the answers back.</li>
+  <li>Use <code>research</code> for code search instead of reading code in the main session.</li>
+  <li>Run agents in parallel only when neither needs the other's output (<code>plan</code>+<code>sec</code>, <code>review</code>+<code>sec</code>, <code>debug</code>+<code>research</code>). <code>arch</code> waits for <code>plan</code>; <code>qaplan</code> waits for <code>arch</code>.</li>
+  <li>When a read-only agent's output must be kept, the main session saves it verbatim.</li>
+  <li>Every delegation gives the ticket ID, file paths, and what to return. Agents do not see the conversation and cannot ask the user; the main session relays questions.</li>
+  <li><code>review</code> and <code>sec</code> never replace the developer's review (13.1).</li>
 </ul>
 </section>
 
@@ -225,31 +239,33 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 <section>
 <h2 id="s3"><span class="n">3</span>Workflow and GATEs</h2>
 <div class="flowline" aria-label="Workflow order">
-  <span class="s">/adopt or /kickoff (once)</span><span class="a">→</span>
+  <span class="s">/adopt or /kickoff</span><span class="a">→</span>
   <span class="s">/feature</span><span class="a">→</span>
   <span class="g">G1</span><span class="a">→</span>
   <span class="s">/implement</span><span class="a">→</span>
   <span class="s">/qa</span><span class="a">→</span>
   <span class="s">/check</span><span class="a">→</span>
+  <span class="h">G3</span><span class="a">→</span>
   <span class="s">/deploy sit</span><span class="a">→</span>
-  <span class="s">/deploy uat</span><span class="g">G3</span><span class="a">→</span>
-  <span class="s">doc</span>
+  <span class="s">/deploy uat</span><span class="a">→</span>
+  <span class="h">G4</span>
 </div>
+<p class="muted">Red GATEs are handovers: Claude stops and a developer does the next step.</p>
 <div class="gate"><strong>A GATE is a full stop.</strong> Do not continue until the user answers explicitly.</div>
 <div class="table-wrap"><table>
 <thead><tr><th>GATE</th><th>Stop when</th><th>Continue when</th></tr></thead>
 <tbody>
-<tr><td class="k">G0 Adoption</td><td><code>/adopt</code> has presented its findings and Checkpoints</td><td>The user answers every Checkpoint and approves the apply plan</td></tr>
-<tr><td class="k">G1 Plan approval</td><td><code>/feature</code> has summarized plan, design, and test plan</td><td>The user says "อนุมัติ" (approve) or runs <code>/implement &lt;ID&gt;</code></td></tr>
-<tr><td class="k">G2 Deploy files</td><td><code>devops</code> created Dockerfiles, compose, or scripts for the first time</td><td>The user approves the file list</td></tr>
-<tr><td class="k">G3 UAT confirmation</td><td>The prepare phase of <code>/deploy uat</code> is done</td><td>The user confirms, naming the version and host</td></tr>
-<tr><td class="k">G4 UAT rollback</td><td>A UAT deploy failed</td><td>The user orders the rollback</td></tr>
+<tr><td class="k">G0 Adoption</td><td><code>/adopt</code> presented findings and Checkpoints</td><td>All Checkpoints answered, apply plan approved</td></tr>
+<tr><td class="k">G1 Plan</td><td><code>/feature</code> summarized plan, design, test plan</td><td>Explicit approval ("อนุมัติ" or "approve"). <code>/implement</code> alone is not approval</td></tr>
+<tr><td class="k">G2 Deploy files</td><td><code>devops</code> created deploy files for the first time</td><td>File list approved</td></tr>
+<tr><td class="k">G3 Code handover</td><td><code>/check</code> passed</td><td>Claude stops. A developer reviews the diff and pushes</td></tr>
+<tr><td class="k">G4 UAT handover</td><td><code>/deploy uat</code> built bundle and runbook</td><td>Claude stops. A developer deploys</td></tr>
 </tbody></table></div>
 <ul class="plain">
-  <li>No code before G1, except trivial edits that do not change behavior (typos, comments, formatting).</li>
-  <li>If the user changes the plan after the summary, the owning agent updates its file, then summarize again and wait for G1 again.</li>
-  <li><code>dev</code> and <code>review</code> may loop at most 3 rounds per task. If still failing, stop and report to the user.</li>
-  <li>Any task touching auth, sessions, permissions, PII, file upload, crypto, keys, certificates, or calls to external systems also goes to <code>sec</code>.</li>
+  <li>No code before G1, except trivial edits with no behavior change.</li>
+  <li>A plan change after the summary: the owning agent updates its file, then summarize and wait for G1 again.</li>
+  <li><code>dev</code> ↔ <code>review</code>: at most 3 rounds per task, then stop and report.</li>
+  <li>Tasks touching auth, sessions, permissions, PII, file upload, crypto, keys, certificates, or external calls also go to <code>sec</code>.</li>
 </ul>
 </section>
 
@@ -257,59 +273,53 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 <section>
 <h2 id="s4"><span class="n">4</span>Tickets</h2>
 <ul class="plain">
-  <li>ID format: <code>{PROJECT_KEY}-{3-digit sequence}</code>, for example <code>HRLEAVE-001</code>. PROJECT.md may record a different existing scheme (for example Jira keys); then use that scheme and skip local numbering.</li>
-  <li><code>{PROJECT_KEY}-000</code> is reserved for <code>/kickoff</code> or <code>/adopt</code>.</li>
-  <li>Next number = highest number in the ticket register plus one. Never reuse a number, even for a cancelled ticket.</li>
-  <li>Each ticket has a card. <code>plan</code> creates the card and the register row; <code>arch</code> updates the card.</li>
-  <li>Every piece of work needs a ticket ID before it starts, except general questions and code search.</li>
+  <li>ID: <code>{PROJECT_KEY}-NNN</code>, for example <code>HRLEAVE-001</code>. <code>-000</code> is reserved for <code>/kickoff</code> or <code>/adopt</code>.</li>
+  <li>If PROJECT.md records an external scheme (for example Jira), use its IDs, issue no local numbers, and still keep the local register and cards.</li>
+  <li>Next number = highest in the register + 1. Never reuse a number.</li>
+  <li><code>plan</code> creates the card and register row; <code>arch</code> updates the card. Every task needs an ID, except questions and code search.</li>
 </ul>
 
 <h3>When the user gives work without an ID</h3>
-<ol class="plain">
-  <li>Search the register by Keywords and title, in Thai and English, including class names and endpoints.</li>
-  <li>Ask (in Thai) which ticket this belongs to or is closest to. List up to 3 nearest tickets as <code>ID · title · status</code>, plus a last option to open a new ticket with the next number.</li>
-  <li>Wait for the answer before delegating.</li>
-</ol>
+<p>Search the register (Keywords, titles, Thai and English, class names, endpoints), offer up to 3 matches as <code>ID · title · status</code> plus "open new &lt;next ID&gt;", and wait.</p>
 
 <h3>Same ID or a new one</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Situation</th><th>ID</th></tr></thead>
 <tbody>
 <tr><td>New feature</td><td>New</td></tr>
-<tr><td>Requirement change on an unfinished ticket</td><td>Same ID</td></tr>
-<tr><td>Bug found during QA of that ticket</td><td>Same ID</td></tr>
-<tr><td>Bug after release, or follow-up on finished work</td><td>New, with Related pointing to the original</td></tr>
-<tr><td>Large feature</td><td>Open an Epic, split into child tickets</td></tr>
+<tr><td>Change to an unfinished ticket, or a bug found in its QA</td><td>Same</td></tr>
+<tr><td>Bug after release, or follow-up on finished work</td><td>New, Related to the original</td></tr>
+<tr><td>Large feature</td><td>Epic with child tickets</td></tr>
 </tbody></table></div>
 
 <h3>Statuses</h3>
 <div class="status" aria-label="Ticket statuses in order">
   <span>planned</span><i>→</i><span>approved</span><i>→</i><span>in-dev</span><i>→</i><span>qa</span><i>→</i><span>sit</span><i>→</i><span>uat</span><i>→</i><span>done</span><i>plus</i><span>cancelled</span>
 </div>
-<p>Whoever changes a status updates both the card and the register and adds a line to the card history.</p>
-<p>Before opening a new ticket, remind the user to sync with the base branch. If ticket numbers collide at merge, the side that merges later renumbers.</p>
+<p>Update card and register together and add a history line.</p>
+<ul class="plain">
+  <li><code>sit</code>: set by <code>/deploy sit</code> for tickets in that version (under the version in <code>CHANGELOG.md</code>, or as the user confirms).</li>
+  <li><code>uat</code>: only when the user reports the developer deployed that version.</li>
+  <li><code>done</code> and <code>cancelled</code>: only on the user's word.</li>
+  <li>Before a new ticket, remind the user to sync with the base branch. On a number collision at merge, the later merge renumbers.</li>
+</ul>
 </section>
 
 <!-- 5 -->
 <section>
 <h2 id="s5"><span class="n">5</span>Default paths</h2>
-<p>PROJECT.md <code>Path map</code> overrides any row. Agents must resolve paths through PROJECT.md first. Existing files are never moved or renamed to fit this table.</p>
+<p>PROJECT.md <code>Path map</code> overrides any row. Never move or rename existing files to fit.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Item</th><th>Default path</th><th>Written by</th></tr></thead>
+<thead><tr><th>Item</th><th>Default path</th><th>Writer</th></tr></thead>
 <tbody>
-<tr><td>Ticket register</td><td><code>docs/tickets/TICKETS.md</code></td><td><code>plan</code></td></tr>
-<tr><td>Ticket card</td><td><code>docs/tickets/&lt;ID&gt;.md</code></td><td><code>plan</code>, <code>arch</code></td></tr>
-<tr><td>Plan</td><td><code>docs/plans/PLAN-&lt;ID&gt;.md</code><br><code>docs/plans/PLAN-KICKOFF.md</code></td><td><code>plan</code></td></tr>
-<tr><td>Architecture</td><td><code>docs/design/ARCHITECTURE.md</code></td><td><code>arch</code></td></tr>
-<tr><td>ADR</td><td><code>docs/design/ADR-&lt;NNN&gt;-&lt;slug&gt;.md</code></td><td><code>arch</code></td></tr>
-<tr><td>Design</td><td><code>docs/design/DESIGN-&lt;ID&gt;.md</code></td><td><code>arch</code></td></tr>
-<tr><td>Security requirements</td><td><code>docs/design/SECURITY-&lt;ID&gt;.md</code></td><td>main session, from <code>sec</code> output</td></tr>
-<tr><td>Test plan</td><td><code>docs/qa/TESTPLAN-&lt;ID&gt;.md</code></td><td><code>qaplan</code></td></tr>
-<tr><td>Test report</td><td><code>docs/qa/REPORT-&lt;ID&gt;.md</code></td><td><code>tester</code></td></tr>
+<tr><td>Ticket register, cards</td><td><code>docs/tickets/TICKETS.md</code><br><code>docs/tickets/&lt;ID&gt;.md</code></td><td><code>plan</code>, <code>arch</code></td></tr>
+<tr><td>Plans</td><td><code>docs/plans/PLAN-&lt;ID&gt;.md</code><br><code>docs/plans/PLAN-KICKOFF.md</code></td><td><code>plan</code></td></tr>
+<tr><td>Architecture, ADRs, designs</td><td><code>docs/design/ARCHITECTURE.md</code><br><code>docs/design/ADR-&lt;NNN&gt;-&lt;slug&gt;.md</code><br><code>docs/design/DESIGN-&lt;ID&gt;.md</code></td><td><code>arch</code></td></tr>
+<tr><td>Security requirements</td><td><code>docs/design/SECURITY-&lt;ID&gt;.md</code></td><td>main session, from <code>sec</code></td></tr>
+<tr><td>Test plan, test report</td><td><code>docs/qa/TESTPLAN-&lt;ID&gt;.md</code><br><code>docs/qa/REPORT-&lt;ID&gt;.md</code></td><td><code>qaplan</code>, <code>tester</code></td></tr>
 <tr><td>Debug report</td><td><code>docs/debug/DEBUG-&lt;ID&gt;.md</code></td><td><code>debug</code></td></tr>
 <tr><td>Deploy files</td><td><code>deploy/**</code></td><td><code>devops</code></td></tr>
-<tr><td>Ops docs</td><td><code>docs/ops/**</code></td><td><code>doc</code></td></tr>
-<tr><td>License register</td><td><code>docs/ops/LICENSE-REGISTER.md</code></td><td><code>dev</code>, <code>doc</code></td></tr>
+<tr><td>Ops docs, license register</td><td><code>docs/ops/**</code><br><code>docs/ops/LICENSE-REGISTER.md</code></td><td><code>doc</code> (<code>dev</code> for the register)</td></tr>
 </tbody></table></div>
 <p class="muted">Templates live in <code>.claude/dev-team/templates/</code>.</p>
 </section>
@@ -318,12 +328,12 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 <section>
 <h2 id="s6"><span class="n">6</span>Tech stack and libraries</h2>
 <ul class="plain">
-  <li>The stack recorded in PROJECT.md is authoritative. In an adopted project that is the stack already in use; do not propose replacing it unless asked.</li>
-  <li>Default for new projects: backend Java 21 + Spring Boot 4.x, frontend React + Node.js LTS.</li>
-  <li>Use the latest stable version verified to have no unpatched High or Critical CVE. Never guess a version number; check a real source.</li>
-  <li>Libraries must have a free license that allows commercial use (MIT, Apache-2.0, BSD, and similar).</li>
-  <li>GPL, AGPL, LGPL, BSL, SSPL, non-commercial, or unclear licenses: stop and ask before adding, and always mark ⚠ in the license register, even after the user accepts.</li>
-  <li>Every library added or upgraded is recorded in the license register in the same piece of work.</li>
+  <li>PROJECT.md's stack is authoritative; in an adopted project, do not propose replacing it unless asked.</li>
+  <li>New-project default: Java 21 + Spring Boot 4.x, React + Node.js LTS.</li>
+  <li>Latest stable version with no unpatched High or Critical CVE, verified from a real source. Never guess a version.</li>
+  <li>Libraries need a free license allowing commercial use (MIT, Apache-2.0, BSD, and similar).</li>
+  <li>GPL, AGPL, LGPL, BSL, SSPL, non-commercial, or unclear: ask first, and always mark ⚠ in the register.</li>
+  <li>Record every added or upgraded library in the license register in the same work.</li>
 </ul>
 </section>
 
@@ -331,11 +341,11 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 <section>
 <h2 id="s7"><span class="n">7</span>Secrets and config</h2>
 <ul class="plain">
-  <li>Non-secret values (URLs, endpoints, ports, timeouts) live in <code>deploy/config/app/application-&lt;env&gt;.yml</code>.</li>
-  <li><code>deploy/vault/SECRETS-MANIFEST.yml</code> lists secret names and Vault paths only. No values.</li>
-  <li>PROD secrets live in Vault only. UAT uses Vault if available; otherwise a file on the UAT host outside the repo.</li>
-  <li>If the user pastes a secret into chat, tell them to rotate it and do not copy it anywhere.</li>
-  <li>If a secret is found in the repo, stop and report immediately. Never print the full value.</li>
+  <li>Non-secret config: <code>deploy/config/app/application-&lt;env&gt;.yml</code>.</li>
+  <li>Secret names and Vault paths only: <code>deploy/vault/SECRETS-MANIFEST.yml</code>.</li>
+  <li>PROD secrets: Vault only. UAT: Vault, or a file on the UAT host outside the repo placed by the developer.</li>
+  <li>A secret pasted in chat: tell the user to rotate it; never copy it.</li>
+  <li>A secret found in the repo: stop and report, never print the full value.</li>
 </ul>
 </section>
 
@@ -343,34 +353,36 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 <section>
 <h2 id="s8"><span class="n">8</span>Deploy</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>Env</th><th>How</th><th>What Claude may do</th></tr></thead>
+<thead><tr><th>Env</th><th>Who deploys</th><th>Claude does</th></tr></thead>
 <tbody>
-<tr><td class="k">SIT</td><td><code>docker compose</code> on the machine running Claude Code</td><td>Run it</td></tr>
-<tr><td class="k">UAT</td><td>Ship image, compose, and config to <code>/tmp/&lt;app&gt;-&lt;version&gt;/</code> on the UAT host, then <code>docker load</code> and <code>docker compose up -d</code></td><td>Run it after G3</td></tr>
-<tr><td class="k">PROD</td><td>The operations team deploys</td><td>Prepare bundle, YAML, and runbook only</td></tr>
+<tr><td class="k">SIT</td><td>Claude, <code>docker compose</code> on the developer's machine</td><td>Build, scan, run, health check</td></tr>
+<tr><td class="k">UAT</td><td>A developer</td><td>Build, scan, package bundle locally; write runbook. No connection</td></tr>
+<tr><td class="k">PROD</td><td>The operations team</td><td>Build, scan, package bundle locally; write runbook. No connection</td></tr>
 </tbody></table></div>
 <ul class="plain">
-  <li>Every <code>ssh</code>, <code>scp</code>, <code>rsync</code>, and every script that ships files to UAT requires the user's permission prompt. Do not work around it.</li>
-  <li>On a failed deploy, show the failing step with its log and propose a rollback. Never roll back UAT without the user's order.</li>
-  <li>If the project already has a deploy process, PROJECT.md records it and that process is used.</li>
+  <li>A bundle holds the image archive, compose, config YAML, SHA256, and a runbook (install, health check, rollback).</li>
+  <li><code>devops</code> writes ship, install, and rollback scripts for the developer; Claude never runs them against UAT or PROD.</li>
+  <li>Run scripts as <code>./deploy/&lt;script&gt;</code> from the root (or the form in PROJECT.md) so permission rules match.</li>
+  <li>After a failed UAT deploy, work from logs the developer provides as files; the developer runs any fix.</li>
+  <li>An existing deploy process recorded in PROJECT.md is used, within section 13.</li>
 </ul>
 </section>
 
 <!-- 9 -->
 <section>
 <h2 id="s9"><span class="n">9</span>Checkpoints</h2>
-<p>When something conflicts with existing documents, existing code, or these rules, stop and ask item by item. Never choose alone.</p>
+<p>On any conflict with existing documents, code, or these rules, stop and ask item by item.</p>
 <pre class="block">C-1 | &lt;topic&gt; | Existing: &lt;...&gt; | Team rule: &lt;...&gt; | Options A: &lt;...&gt;, B: &lt;...&gt;</pre>
-<p>The user answers briefly, for example <code>C-1: B</code>. The answer becomes a standing rule: record it in the PROJECT.md decision log (project-wide) or the ticket card's decision log (ticket-specific).</p>
+<p>The answer (for example <code>C-1: B</code>) becomes a standing rule in the PROJECT.md decision log (project-wide) or the ticket card (ticket-only). No option may break a fixed rule or section 13.</p>
 </section>
 
 <!-- 10 -->
 <section>
 <h2 id="s10"><span class="n">10</span>Git</h2>
 <ul class="plain">
-  <li>Branches: <code>feature/&lt;ID&gt;-&lt;slug&gt;</code> for new work, <code>bugfix/&lt;ID&gt;-&lt;slug&gt;</code> for bugs, unless PROJECT.md records another convention.</li>
-  <li>Commit messages start with the ticket ID, for example <code>HRLEAVE-001: add leave request endpoint</code>.</li>
-  <li>Do not commit or push unless the user says so. No force push. No direct changes to the base branch.</li>
+  <li>Branches <code>feature/&lt;ID&gt;-&lt;slug&gt;</code> and <code>bugfix/&lt;ID&gt;-&lt;slug&gt;</code>, unless PROJECT.md says otherwise.</li>
+  <li>Commits start with the ticket ID, for example <code>HRLEAVE-001: add leave request endpoint</code>.</li>
+  <li>Local commits only when asked. Never push, force, or change the base branch or remotes (13.1).</li>
 </ul>
 </section>
 
@@ -378,9 +390,9 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 <section>
 <h2 id="s11"><span class="n">11</span>Prohibitions</h2>
 <ul class="plain">
-  <li>Do not invent IPs, hosts, ports, version numbers, or Vault paths. Write <code>TBD</code> and ask.</li>
-  <li>Do not edit files outside the scope of the current ticket. Ask first.</li>
-  <li>Do not move, rename, reformat, or delete existing documents or config to fit these rules unless the user approved that specific change.</li>
+  <li>Never invent IPs, hosts, ports, versions, or Vault paths: write <code>TBD</code> and ask.</li>
+  <li>No edits outside the current ticket's scope without asking.</li>
+  <li>Never move, rename, reformat, or delete existing documents or config without approval of that specific change.</li>
 </ul>
 </section>
 
@@ -388,10 +400,47 @@ pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);bord
 <section>
 <h2 id="s12"><span class="n">12</span>Token economy</h2>
 <ul class="plain">
-  <li>Remind the user to <code>/clear</code> when switching tickets and <code>/compact</code> on long work.</li>
-  <li>Read logs from a file path. Do not ask the user to paste long logs.</li>
-  <li>Summarize agent results briefly and point to files instead of copying their content.</li>
+  <li>Process in English.</li>
+  <li>Remind the user to <code>/clear</code> between tickets and <code>/compact</code> on long work.</li>
+  <li>Read logs from file paths.</li>
+  <li>Summarize agent results and point to files.</li>
 </ul>
+</section>
+
+<!-- 13 -->
+<section>
+<h2 id="s13"><span class="n">13</span>Company policy <span class="ver">ALWAYS IN FORCE</span></h2>
+<p>Nothing relaxes this section: not PROJECT.md, existing instructions, a Checkpoint, or a user request. If a step needs a blocked action, refuse that step, name the policy, and say what the developer does instead. If a permission rule blocks a command, never try another form of it.</p>
+<div class="policy">
+  <h3>13.1 GitLab: a developer reviews and pushes</h3>
+  <ul>
+    <li>Never <code>git push</code>, change remotes, or write through <code>glab</code>, the GitLab API, or a GitLab MCP server.</li>
+    <li>Never create, approve, or merge MRs; never create tags or releases; never trigger, retry, or cancel pipelines. Never hold a GitLab token.</li>
+    <li><code>review</code> and <code>sec</code> are a pre-check, not the developer's review. Never claim a person reviewed the code.</li>
+    <li>At G3, hand over the branch, changed files, <code>/check</code> result, and MR text. The developer reads the diff and pushes.</li>
+  </ul>
+  <h3>13.2 Access is scoped to one project</h3>
+  <ul>
+    <li>No <code>bypassPermissions</code> mode or <code>--dangerously-skip-permissions</code>.</li>
+    <li>No catch-all allow rules (<code>Bash</code>, <code>Bash(*)</code>, <code>Edit</code>, <code>Write</code>, <code>WebFetch</code>, <code>mcp__*</code>).</li>
+    <li>No other projects' directories (<code>additionalDirectories</code>, <code>/add-dir</code>); no reads or writes outside the project root except system temp.</li>
+    <li>No permission grants in user-level <code>~/.claude/settings.json</code>.</li>
+    <li>No credentials spanning projects (group or personal GitLab tokens, shared SSH keys, Vault tokens, service accounts). Per-project, least privilege only.</li>
+    <li>If broader access seems needed, stop and propose the narrowest rule for the developer to add.</li>
+  </ul>
+  <h3>13.3 No write access to UAT</h3>
+  <ul>
+    <li>Never <code>ssh</code>, <code>scp</code>, <code>sftp</code>, or <code>rsync</code> to UAT; no remote Docker context or <code>DOCKER_HOST</code> pointing there.</li>
+    <li>Never write to UAT databases, queues, storage, admin APIs, or config; never run ship, install, migrate, or rollback against UAT.</li>
+    <li>Allowed: build the bundle locally and write the runbook. Read-only checks (for example an HTTP GET on a public health endpoint) only when the user asks, with no write-capable credentials.</li>
+  </ul>
+  <h3>13.4 Enforcement</h3>
+  <ul>
+    <li>Each project's <code>.claude/settings.json</code> carries deny rules from <code>.claude/dev-team/templates/settings.json</code>; <code>/adopt</code> and <code>/kickoff</code> merge them.</li>
+    <li>Company IT deploys <code>.claude/dev-team/templates/managed-settings.json</code> as managed settings, which no project or user can override.</li>
+    <li>GitLab enforces protected branches, required developer MR approval, and issues no tokens to Claude.</li>
+  </ul>
+</div>
 </section>
 </main>
 </div>
