@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Claude Dev Guide Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE work: team handbook, same system as Dev Team Rules / Playbook
+   IDEA a field manual: who does what at each stage, then recipes to copy
+   PICTURE stage board: 5 stages, Claude row vs Dev row, GATEs marked where control passes to the human
+   COLOUR existing team tokens: teal accent, amber gate, red fixed, purple/teal/blue model chips
+   TYPE Anuphan display + IBM Plex Sans Thai text + JetBrains Mono code
+   LAYOUT sticky section index left, one reading column right; stacks on phones with index as a grid */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --ink:#1b2321; --muted:#5b6662; --line:#dfe3e0;
+  --accent:#0f6e64; --accent-soft:#e2f0ec; --gate:#a35a00; --gate-soft:#fbefdc;
+  --fixed:#a3282d; --fixed-soft:#fbe9e8; --good:#1f7a3a; --good-soft:#e5f3e8;
+  --code-bg:#17201e; --code-fg:#e3ece8; --code-dim:#8fa39c;
+  --opus:#6b3fa0; --opus-soft:#efe7f8; --sonnet:#0f6e64; --sonnet-soft:#e2f0ec; --haiku:#3b6aa8; --haiku-soft:#e4ecf7;
+  --f-display:"Anuphan","IBM Plex Sans Thai",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111715; --surface:#18201e; --ink:#e4ebe8; --muted:#9aa8a3; --line:#2a3532;
+  --accent:#4fc2b2; --accent-soft:#16302b; --gate:#f0a54a; --gate-soft:#33250f;
+  --fixed:#f08a84; --fixed-soft:#3a1b1a; --good:#7fd49a; --good-soft:#15301e;
+  --code-bg:#0b100f; --code-fg:#dbe6e2; --code-dim:#7c918a;
+  --opus:#b994e8; --opus-soft:#2a1f3a; --sonnet:#4fc2b2; --sonnet-soft:#16302b; --haiku:#86aee6; --haiku-soft:#1a2638;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111715; --surface:#18201e; --ink:#e4ebe8; --muted:#9aa8a3; --line:#2a3532;
+  --accent:#4fc2b2; --accent-soft:#16302b; --gate:#f0a54a; --gate-soft:#33250f;
+  --fixed:#f08a84; --fixed-soft:#3a1b1a; --good:#7fd49a; --good-soft:#15301e;
+  --code-bg:#0b100f; --code-fg:#dbe6e2; --code-dim:#7c918a;
+  --opus:#b994e8; --opus-soft:#2a1f3a; --sonnet:#4fc2b2; --sonnet-soft:#16302b; --haiku:#86aee6; --haiku-soft:#1a2638;
+  color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;overflow-x:clip;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;padding-block:40px 80px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:14px}
+nav.toc p{font-family:var(--f-display);font-weight:600;font-size:13px;color:var(--muted);margin:0 0 8px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav.toc a{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px;padding:4px 10px;border-radius:6px;color:var(--muted);text-decoration:none}
+nav.toc a span{font-family:var(--f-mono);font-size:12px;color:var(--accent);padding-top:2px}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);background:var(--accent-soft);outline:none}
+main{min-width:0}
+header.hero{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:12px}
+h1{font-family:var(--f-display);font-size:clamp(32px,4.4vw,46px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-family:var(--f-display);font-size:26px;line-height:1.3;margin:56px 0 8px;text-wrap:balance;scroll-margin-top:20px;display:flex;gap:12px;align-items:baseline}
+h2 .n{font-family:var(--f-mono);font-size:15px;font-weight:600;color:var(--accent)}
+h3{font-family:var(--f-display);font-size:18px;margin:26px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);max-width:64ch}
+.muted{color:var(--muted)}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--accent-soft);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+ul.plain,ol.plain{margin:0 0 12px;padding-left:22px;max-width:72ch}
+ul.plain li,ol.plain li{margin-bottom:6px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+
+/* stage board */
+.board{margin:22px 0 4px;display:grid;grid-template-columns:96px repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto;grid-auto-flow:column;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.board .hd{font-family:var(--f-display);font-weight:600;font-size:15px;padding:12px 12px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.board .hd small{display:block;font-family:var(--f-mono);font-size:12px;font-weight:400;color:var(--accent)}
+.board .lane{font-family:var(--f-display);font-weight:600;font-size:14px;padding:12px;display:flex;flex-direction:column;align-items:flex-start}
+.board .c{padding:12px;font-size:14px;line-height:1.55;border-left:1px solid var(--line)}
+.board .r1{background:var(--accent-soft)}
+.board .r1.lane{color:var(--accent)}
+.board .r2{border-top:1px solid var(--line)}
+.board .gate-row{grid-column:1/-1;display:grid;grid-template-columns:96px repeat(5,minmax(0,1fr));border-top:1px dashed color-mix(in srgb,var(--gate) 50%,transparent)}
+.g{display:inline-block;font-family:var(--f-mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;color:var(--gate);background:var(--gate-soft);white-space:nowrap;margin:0 4px 4px 0}
+.board .lane small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.legend{font-size:14px;color:var(--muted);margin:8px 0 0}
+
+.table-wrap{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.opus{color:var(--opus);background:var(--opus-soft)}
+.sonnet{color:var(--sonnet);background:var(--sonnet-soft)}
+.haiku{color:var(--haiku);background:var(--haiku-soft)}
+
+.rank{counter-reset:r;list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:12px;max-width:74ch}
+.rank>li{counter-increment:r;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.rank>li::before{content:counter(r);font-family:var(--f-mono);font-weight:600;font-size:13px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-top:2px}
+.rank strong{display:block}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:12px 0 16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.panel h3{margin-top:0}
+.panel p:last-child,.panel ul:last-child,.panel ol:last-child,.panel pre:last-child{margin-bottom:0}
+.bad h3{color:var(--fixed)} .good h3{color:var(--good)}
+.bad{border-color:color-mix(in srgb,var(--fixed) 30%,var(--line))}
+.good{border-color:color-mix(in srgb,var(--good) 35%,var(--line))}
+
+.fixed{margin:14px 0;padding:14px 18px;border-radius:10px;background:var(--fixed-soft);border:1px solid color-mix(in srgb,var(--fixed) 35%,transparent)}
+.fixed h3{margin:0 0 6px;color:var(--fixed)}
+.fixed ul{margin:0;padding-left:20px}
+.note{margin:14px 0;padding:12px 16px;border-radius:10px;background:var(--gate-soft);border:1px solid color-mix(in srgb,var(--gate) 35%,transparent)}
+.note strong{color:var(--gate)}
+
+pre.block{margin:10px 0 14px;background:var(--code-bg);color:var(--code-fg);border-radius:10px;font-family:var(--f-mono);font-size:13.5px;line-height:1.65;padding:14px 16px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+pre.block .c{color:var(--code-dim)}
+
+details.recipe{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
+details.recipe summary{cursor:pointer;padding:12px 16px;font-family:var(--f-display);font-weight:600;font-size:16px;list-style:none;display:flex;gap:10px;align-items:baseline}
+details.recipe summary::-webkit-details-marker{display:none}
+details.recipe summary::before{content:"+";font-family:var(--f-mono);color:var(--accent);width:14px}
+details.recipe[open] summary::before{content:"−"}
+details.recipe summary span{font-family:var(--f-mono);font-size:13px;font-weight:400;color:var(--accent)}
+details.recipe .body{padding:0 16px 14px 40px}
+
+ul.check{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:8px;max-width:74ch}
+ul.check li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+ul.check li::before{content:"";width:16px;height:16px;border:2px solid var(--accent);border-radius:4px;margin-top:5px}
+
+dl.faq{margin:8px 0 0}
+dl.faq dt{font-family:var(--f-display);font-weight:600;margin-top:16px}
+dl.faq dd{margin:4px 0 0;max-width:70ch}
+
+@media (max-width:980px){
+  .board{grid-template-columns:minmax(0,1fr)}
+  .board .gate-row,.board .corner{display:none}
+  .board .hd,.board .lane{display:none}
+  .board .c{border-left:0;border-top:1px solid var(--line)}
+  .board .stage{display:block}
+}
+.board .stage{display:contents}
+@media (max-width:980px){
+  .board .stage{display:block;border-bottom:1px solid var(--line)}
+  .board .stage:last-child{border-bottom:0}
+  .board .stage .hd{display:block;border-bottom:0}
+  .board .stage .c::before{display:block;font-family:var(--f-display);font-weight:600;font-size:13px;margin-bottom:2px}
+  .board .stage .c.r1::before{content:"Claude ทำ";color:var(--accent)}
+  .board .stage .c.r2::before{content:"คุณ (Dev) ทำ";color:var(--ink)}
+}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:24px 64px}
+  nav.toc{position:static;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+  nav.toc ol{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  h2{font-size:22px;margin-top:44px}
+  details.recipe .body{padding-left:16px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="สารบัญ">
+  <p>สารบัญ</p>
+  <ol>
+    <li><a href="#s1"><span>1</span>10 หลักใช้ Claude ให้คุ้ม</a></li>
+    <li><a href="#s2"><span>2</span>ตั้งค่าครั้งแรก</a></li>
+    <li><a href="#s3"><span>3</span>คำสั่งประจำวัน</a></li>
+    <li><a href="#s4"><span>4</span>สูตรงานแต่ละแบบ</a></li>
+    <li><a href="#s5"><span>5</span>สั่งงานให้ได้ผล</a></li>
+    <li><a href="#s6"><span>6</span>สิ่งที่ Dev ต้องทำเอง</a></li>
+    <li><a href="#s7"><span>7</span>ประหยัด context</a></li>
+    <li><a href="#s8"><span>8</span>ความปลอดภัย</a></li>
+    <li><a href="#s9"><span>9</span>Checklist ก่อน push</a></li>
+    <li><a href="#s10"><span>10</span>ปัญหาที่เจอบ่อย</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>Claude Dev Guide Book</h1>
+  <p class="lead">Claude ทำงานได้ดีที่สุดเมื่อคุณวางแผนก่อน ส่งงานเป็นชิ้นเล็กที่มี ticket ชัดเจน และตรวจผลด้วยตัวเองที่ทุก GATE ส่วน Claude รับหน้าที่วางแผน เขียนโค้ด ทดสอบ และเตรียม bundle ส่วนคุณเป็นคนอนุมัติ review diff push และ deploy UAT</p>
+  <ul class="facts">
+    <li>อ้างอิง: <code>dev-team-kit v3</code></li>
+    <li>กฎทีม: <code>.claude/rules/dev-team.md</code></li>
+    <li>โปรไฟล์โปรเจกต์: <code>.claude/dev-team/PROJECT.md</code></li>
+  </ul>
+
+  <div class="board" role="table" aria-label="ใครทำอะไรในแต่ละช่วง">
+    <div class="hd corner"></div>
+    <div class="stage">
+      <div class="hd">วางแผน<small>/feature</small></div>
+      <div class="c r1"><code>plan</code> → <code>arch</code> → <code>qaplan</code> เขียน ticket, plan, design, test plan</div>
+      <div class="c r2">อ่าน plan กับ AC ให้ละเอียด แล้วพิมพ์ “อนุมัติ” <br><span class="g">G1</span></div>
+    </div>
+    <div class="stage">
+      <div class="hd">สร้าง<small>/implement</small></div>
+      <div class="c r1"><code>dev</code> เขียนโค้ดและ unit test ทีละ task, <code>review</code> ตรวจ (สูงสุด 3 รอบ)</div>
+      <div class="c r2">ตอบคำถามและ Checkpoint ที่ Claude ถาม, ดู diff ระหว่างทาง</div>
+    </div>
+    <div class="stage">
+      <div class="hd">ตรวจ<small>/qa · /check</small></div>
+      <div class="c r1"><code>tester</code> รัน test, <code>review</code> + <code>sec</code> ตรวจ diff ทั้ง branch</div>
+      <div class="c r2">เลือกว่าจะให้ <code>dev</code> แก้เลยหรือให้ <code>debug</code> หาสาเหตุก่อน</div>
+    </div>
+    <div class="stage">
+      <div class="hd">ส่งมอบโค้ด<small>G3</small></div>
+      <div class="c r1">หยุด และส่ง branch, ไฟล์ที่แก้, ผล /check และข้อความ MR</div>
+      <div class="c r2">Review diff ด้วยตัวเอง แล้ว push และเปิด MR <br><span class="g">G3</span></div>
+    </div>
+    <div class="stage">
+      <div class="hd">Deploy<small>/deploy</small></div>
+      <div class="c r1">SIT: รันบนเครื่องคุณ. UAT/PROD: สร้าง bundle + runbook เท่านั้น</div>
+      <div class="c r2">Deploy UAT ตาม runbook, ส่ง log เป็นไฟล์ถ้ามีปัญหา <br><span class="g">G4</span></div>
+    </div>
+    <div class="lane r1" style="grid-row:2;grid-column:1">Claude</div>
+    <div class="lane r2" style="grid-row:3;grid-column:1">คุณ (Dev)<small>คนตัดสินใจ</small></div>
+  </div>
+  <p class="legend"><span class="g">G</span> คือ GATE: Claude หยุดรอจนกว่าคุณจะตอบชัดเจน ข้ามไม่ได้แม้จะสั่ง</p>
+</header>
+
+<!-- 1 -->
+<section>
+<h2 id="s1"><span class="n">1</span>10 หลักใช้ Claude ให้คุ้มที่สุด</h2>
+<p>ถ้าอ่านแค่ส่วนเดียว ให้อ่านส่วนนี้</p>
+<ol class="rank">
+  <li><div><strong>แผนที่ดีคุ้มกว่าโค้ดที่เร็ว</strong>ใช้เวลาที่ G1 อ่าน plan, AC และ design ให้ครบ การแก้ AC หนึ่งบรรทัดตอนนี้ถูกกว่าการแก้โค้ดสิบไฟล์ทีหลัง ถ้าอะไรไม่ตรงใจ ให้บอกให้แก้แล้วรอสรุปใหม่</div></li>
+  <li><div><strong>หนึ่งงาน หนึ่ง ticket หนึ่ง session</strong>เริ่มงานด้วย ticket ID เสมอ และ <code>/clear</code> เมื่อเปลี่ยน ticket ข้อมูลของงานเก่าที่ค้างใน context ทำให้ Claude สับสนและเปลือง token</div></li>
+  <li><div><strong>ให้ข้อมูลจริง ไม่ใช่ความจำ</strong>ชี้ path ไฟล์, ชื่อ class, endpoint, ขั้นตอน reproduce และ path ของ log Claude ไม่รู้สิ่งที่อยู่ในหัวคุณ และถ้าไม่มีข้อมูลจะเขียน <code>TBD</code> แล้วถาม</div></li>
+  <li><div><strong>ให้ Claude พิสูจน์ด้วย test</strong>ใส่คำสั่ง build, test, lint ไว้ใน <code>CLAUDE.md</code> เพื่อให้ agent รันเองได้ งานที่ไม่มี test ยืนยันถือว่ายังไม่เสร็จ งาน bug ต้องมี failing test ก่อนแก้</div></li>
+  <li><div><strong>ชิ้นเล็กดีกว่าชิ้นใหญ่</strong>feature ใหญ่ให้แตกเป็น Epic กับ ticket ลูก ใน <code>/implement</code> เลือกทำบาง task ได้ เช่น <code>/implement HRLEAVE-004 task 1-2</code> แล้วดูผลก่อนไปต่อ</div></li>
+  <li><div><strong>ตอบ Checkpoint สั้นและชัด</strong>ตอบแบบ <code>C-1: B</code> คำตอบจะถูกบันทึกเป็นกฎถาวรใน PROJECT.md จึงไม่ต้องตอบเรื่องเดิมซ้ำ</div></li>
+  <li><div><strong>สอนครั้งเดียว ไม่ต้องบอกซ้ำทุกวัน</strong>ถ้า Claude พลาดเรื่องเดิมสองครั้ง ให้บันทึกเป็นกฎใน <code>CLAUDE.md</code> หรือ decision log ของ PROJECT.md แทนการเตือนในแชทซ้ำ</div></li>
+  <li><div><strong>หยุดตั้งแต่เห็นว่าผิดทาง</strong>กด <code>Esc</code> เพื่อหยุดทันที แล้วบอกทิศทางใหม่ อย่ารอให้ทำจนจบ กด <code>Esc</code> สองครั้งเพื่อย้อนไปแก้ข้อความก่อนหน้า</div></li>
+  <li><div><strong>อ่าน diff ทุกครั้ง</strong>ผล <code>review</code> และ <code>sec</code> เป็นแค่การตรวจเบื้องต้น ไม่ใช่การ review ของคน คนที่ push คือคนที่รับผิดชอบโค้ดนั้น</div></li>
+  <li><div><strong>ใช้ agent ให้ตรงงาน</strong>ค้นโค้ดให้ <code>research</code> (เร็วและถูก), หาสาเหตุ bug ยากให้ <code>debug</code>, งานที่แตะ auth, PII, upload, crypto ต้องผ่าน <code>sec</code> เสมอ</div></li>
+</ol>
+</section>
+
+<!-- 2 -->
+<section>
+<h2 id="s2"><span class="n">2</span>ตั้งค่าครั้งแรก (ทำครั้งเดียวต่อโปรเจกต์)</h2>
+<h3>1. ติดตั้ง kit โดยไม่ทับไฟล์เดิม</h3>
+<pre class="block">unzip -n claude-dev-team.zip -d /path/to/project</pre>
+<p class="muted">บน Windows ให้ใช้ Git Bash, WSL หรือ 7-Zip แล้วเลือก “Skip” ห้ามแตกไฟล์ด้วย Windows Explorer เพราะจะถามให้ทับไฟล์</p>
+
+<h3>2. เปิด Claude Code ที่ root ของโปรเจกต์ แล้วเลือกคำสั่งให้ตรงกับโปรเจกต์</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>โปรเจกต์</th><th>คำสั่ง</th><th>สิ่งที่เกิดขึ้น</th></tr></thead>
+<tbody>
+<tr><td>มีโค้ดหรือเอกสารอยู่แล้ว</td><td><code>/adopt</code></td><td>อ่าน <code>.md</code> ทุกไฟล์และ <code>.claude/</code> เดิม รายงานจุดขัดกันเป็น Checkpoint รอคุณตอบ แล้วจึงเปิดใช้กฎ</td></tr>
+<tr><td>โปรเจกต์ใหม่ว่างเปล่า</td><td><code>/kickoff &lt;ชื่อ&gt; &lt;คำอธิบาย&gt;</code></td><td>ถามคำถามตั้งต้น แล้ววาง plan, architecture, deploy files, ops docs</td></tr>
+</tbody></table></div>
+<p>โปรเจกต์ใหญ่ที่ <code>/adopt</code> ทำไม่จบใน session เดียว ใช้ <code>/adopt resume</code> ทำต่อ และ <code>/adopt status</code> ดูความคืบหน้า</p>
+
+<h3>3. ตรวจให้ครบก่อนเริ่มงานจริง</h3>
+<ul class="check">
+  <li><span><code>.claude/dev-team/PROJECT.md</code> มี <code>Status: applied</code> และ <code>PROJECT_KEY</code>, base branch, tech stack ถูกต้อง</span></li>
+  <li><span><code>.claude/settings.json</code> มี deny rules จาก template (git push, glab, ssh, scp, rsync, remote docker)</span></li>
+  <li><span><code>CLAUDE.md</code> มีคำสั่ง build, test, lint ที่รันได้จริง ลองรันเองหนึ่งรอบ (ใช้ template <code>.claude/dev-team/templates/CLAUDE.md</code> และคู่มือ <code>.claude/dev-team/CLAUDE-MD-GUIDE.md</code>)</span></li>
+  <li><span>รายการ <code>TBD</code> ใน PROJECT.md (Open items) มีเจ้าของที่จะไปถามแล้ว</span></li>
+  <li><span>เครื่องไม่มี credential ของ UAT, GitLab token หรือ SSH key ที่ Claude ใช้ได้</span></li>
+</ul>
+</section>
+
+<!-- 3 -->
+<section>
+<h2 id="s3"><span class="n">3</span>คำสั่งประจำวัน</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>คำสั่ง</th><th>ใช้เมื่อ</th><th>Claude หยุดรอคุณที่</th></tr></thead>
+<tbody>
+<tr><td><code>/feature [ID] &lt;requirement&gt;</code></td><td>เริ่ม feature ใหม่ หรือเปลี่ยน requirement ของ ticket ที่ยังไม่เสร็จ</td><td>G1: สรุป plan, design, test plan</td></tr>
+<tr><td><code>/implement &lt;ID&gt; [task n]</code></td><td>หลังอนุมัติ G1 แล้ว</td><td>เมื่อมี Checkpoint, license ⚠, หรือ review ไม่ผ่าน 3 รอบ</td></tr>
+<tr><td><code>/bugfix [ID] &lt;อาการ&gt;</code></td><td>แก้ bug (failing test ก่อน แล้วค่อยแก้)</td><td>ถ้าข้อมูลไม่พอ reproduce หรือมีหลายทางแก้</td></tr>
+<tr><td><code>/qa &lt;ID&gt;</code></td><td>โค้ดของ ticket เสร็จแล้ว ต้องการ integration/API/E2E test</td><td>เมื่อเจอ bug: ให้เลือก <code>dev</code> แก้ หรือ <code>debug</code> ก่อน</td></tr>
+<tr><td><code>/check [ID]</code></td><td>ก่อนส่งมอบโค้ด</td><td>G3: ส่งต่อให้คุณ review และ push</td></tr>
+<tr><td><code>/deploy sit &lt;version&gt;</code></td><td>รันบนเครื่องตัวเองด้วย docker compose</td><td>G2 ครั้งแรกที่สร้างไฟล์ deploy</td></tr>
+<tr><td><code>/deploy uat &lt;version&gt;</code></td><td>เตรียม bundle + runbook สำหรับ UAT</td><td>G4: คุณ deploy เอง</td></tr>
+<tr><td><code>/deploy prod &lt;version&gt;</code></td><td>เตรียม bundle + checklist ให้ทีม operations</td><td>จบที่การส่งมอบ</td></tr>
+</tbody></table></div>
+
+<h3>คำสั่งของ Claude Code ที่ควรใช้เป็นนิสัย</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>คำสั่ง / ปุ่ม</th><th>ใช้ทำอะไร</th></tr></thead>
+<tbody>
+<tr><td><code>/clear</code></td><td>ล้าง context เมื่อเปลี่ยน ticket</td></tr>
+<tr><td><code>/compact</code></td><td>ย่อ context เมื่องานยาว โดยยังจำงานปัจจุบันได้</td></tr>
+<tr><td><code>/context</code></td><td>ดูว่า context ใช้ไปเท่าไร</td></tr>
+<tr><td><code>Esc</code></td><td>หยุด Claude ทันทีเมื่อเห็นว่าผิดทาง</td></tr>
+<tr><td><code>Esc</code> <code>Esc</code></td><td>ย้อนกลับไปแก้ข้อความก่อนหน้า</td></tr>
+</tbody></table></div>
+
+<h3>ทีม agent กับ model ที่ใช้</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Agent</th><th>งาน</th><th>Model</th></tr></thead>
+<tbody>
+<tr><td><code>plan</code> · <code>arch</code> · <code>qaplan</code></td><td>แผน, design, test plan</td><td><span class="chip opus">Opus</span></td></tr>
+<tr><td><code>sec</code> · <code>debug</code></td><td>ความปลอดภัย, หาสาเหตุ bug</td><td><span class="chip opus">Opus</span></td></tr>
+<tr><td><code>dev</code> · <code>review</code> · <code>tester</code> · <code>devops</code></td><td>เขียนโค้ด, review, test, deploy files</td><td><span class="chip sonnet">Sonnet</span></td></tr>
+<tr><td><code>research</code> · <code>doc</code></td><td>ค้นโค้ด, เอกสาร</td><td><span class="chip haiku">Haiku</span></td></tr>
+</tbody></table></div>
+<p class="muted">งานคิดหนักใช้ model ใหญ่ งานทำซ้ำใช้ model เล็ก ไม่ต้องเลือกเอง แค่เรียกคำสั่งให้ถูก</p>
+</section>
+
+<!-- 4 -->
+<section>
+<h2 id="s4"><span class="n">4</span>สูตรงานแต่ละแบบ</h2>
+<p>กดเปิดดูทีละสูตร ตัวอย่างใช้ <code>HRLEAVE</code> เป็น PROJECT_KEY</p>
+
+<details class="recipe" open>
+<summary>Feature ใหม่ <span>/feature → G1 → /implement → /qa → /check</span></summary>
+<div class="body">
+<pre class="block">/feature เพิ่ม API ยื่นใบลาแบบครึ่งวัน
+- ใบลาครึ่งวันเลือกได้ เช้า/บ่าย
+- หักวันลา 0.5 วัน
+- ห้ามยื่นซ้อนกับใบลาเดิมในช่วงเวลาเดียวกัน
+- endpoint เดิมอยู่ที่ LeaveRequestController</pre>
+<ol class="plain">
+  <li>Claude ค้น ticket ที่ใกล้เคียงแล้วถามว่าจะใช้ ticket ไหน หรือเปิดใหม่</li>
+  <li>อ่านสรุปที่ G1 แล้วตอบ <code>อนุมัติ</code> หรือบอกสิ่งที่ต้องแก้</li>
+  <li><code>/implement HRLEAVE-012</code> → <code>/qa HRLEAVE-012</code> → <code>/check HRLEAVE-012</code></li>
+  <li>review diff เอง แล้ว push และเปิด MR โดยใช้ข้อความ MR ที่ <code>doc</code> เตรียมให้</li>
+</ol>
+</div>
+</details>
+
+<details class="recipe">
+<summary>Bug หลัง release <span>/bugfix</span></summary>
+<div class="body">
+<pre class="block">/bugfix ยื่นใบลาวันที่ 31 ธ.ค. แล้วได้ 500
+ขั้นตอน: login เป็น employee → ยื่นลา 31/12 → กดส่ง
+คาดหวัง: บันทึกสำเร็จ
+ที่เกิดขึ้น: HTTP 500
+log: logs/app-2026-12-01.log</pre>
+<p>Bug หลัง release จะได้ ticket ใหม่ที่ Related ไปยัง ticket เดิม ถ้าสาเหตุไม่ชัด, เกิดเป็นบางครั้ง หรือเกี่ยวกับ concurrency/performance Claude จะส่ง <code>debug</code> ก่อน และถามคุณถ้าความมั่นใจไม่สูง</p>
+</div>
+</details>
+
+<details class="recipe">
+<summary>Bug ที่เจอระหว่าง QA <span>ใช้ ID เดิม</span></summary>
+<div class="body">
+<p>อยู่ใน <code>/qa</code> อยู่แล้ว Claude จะแสดงรายการ bug และให้เลือกว่า <code>dev</code> แก้เลย หรือ <code>debug</code> หาสาเหตุก่อน จากนั้น <code>tester</code> รันซ้ำเฉพาะ test ที่ fail และ regression ที่เกี่ยวข้อง</p>
+</div>
+</details>
+
+<details class="recipe">
+<summary>เปลี่ยน requirement กลางทาง <span>/feature &lt;ID&gt;</span></summary>
+<div class="body">
+<pre class="block">/feature HRLEAVE-012 เปลี่ยนจากหัก 0.5 วัน เป็นหักตามชั่วโมงจริง</pre>
+<p>ticket ที่ยังไม่เสร็จใช้ ID เดิม agent เจ้าของไฟล์จะแก้ plan/design/test plan แล้วกลับมารอ G1 ใหม่ ถ้า ticket เสร็จไปแล้ว ให้เปิด ticket ใหม่ที่ Related ไปยังตัวเดิม</p>
+</div>
+</details>
+
+<details class="recipe">
+<summary>คำถามทั่วไปหรือค้นโค้ด <span>ไม่ต้องมี ticket</span></summary>
+<div class="body">
+<pre class="block">ใช้ research หาว่า config ของ leave quota ถูกอ่านที่ไหนบ้าง
+และมี test ไหนครอบคลุมอยู่</pre>
+<p>คำถามและการค้นโค้ดไม่ต้องมี ticket ID งานที่แก้ไฟล์ต้องมีเสมอ</p>
+</div>
+</details>
+
+<details class="recipe">
+<summary>Deploy SIT และ UAT <span>/deploy</span></summary>
+<div class="body">
+<pre class="block">/deploy sit 1.4.0
+/deploy uat 1.4.0</pre>
+<ul class="plain">
+  <li><strong>SIT</strong>: Claude build, scan, <code>docker compose up -d</code> บนเครื่องคุณ และเช็ก health</li>
+  <li><strong>UAT</strong>: Claude ไม่เชื่อมต่อ UAT เลย จะได้ bundle path, SHA256, ผล scan, ชื่อ secret ที่ต้องมี และ runbook ให้คุณรันตามลำดับ ship → install → health check</li>
+  <li>เมื่อ deploy UAT เสร็จ บอก Claude ว่า “deploy 1.4.0 ขึ้น UAT แล้ว” เพื่อเปลี่ยนสถานะ ticket เป็น <code>uat</code></li>
+  <li>ถ้า UAT มีปัญหา ให้เก็บ log เป็นไฟล์แล้วชี้ path ให้ Claude วิเคราะห์ คุณเป็นคนรันคำสั่งแก้หรือ rollback</li>
+</ul>
+</div>
+</details>
+</section>
+
+<!-- 5 -->
+<section>
+<h2 id="s5"><span class="n">5</span>สั่งงานให้ได้ผลในรอบเดียว</h2>
+<p>คำสั่งที่ดีบอก 4 อย่าง: <strong>เป้าหมาย</strong>, <strong>ตำแหน่งในโค้ด</strong>, <strong>ข้อจำกัด</strong>, และ <strong>เกณฑ์ว่าเสร็จ</strong></p>
+<div class="grid2">
+  <div class="panel bad">
+    <h3>กว้างเกินไป</h3>
+    <pre class="block">แก้ระบบลาให้ดีขึ้นหน่อย</pre>
+    <p>Claude ต้องเดาว่า “ดีขึ้น” คืออะไร ผลที่ได้มักแก้หลายไฟล์เกินขอบเขต ticket</p>
+  </div>
+  <div class="panel good">
+    <h3>ชัดเจน ตรวจได้</h3>
+    <pre class="block">/feature หน้ารายการใบลาโหลดช้า (~4s ที่ 5,000 รายการ)
+ที่: LeaveListPage.tsx, GET /api/leaves
+ข้อจำกัด: ห้ามเปลี่ยน response schema
+เสร็จเมื่อ: แบ่งหน้า 50 รายการ, โหลด &lt; 1s, test ผ่าน</pre>
+  </div>
+  <div class="panel bad">
+    <h3>แปะ log ยาวในแชท</h3>
+    <pre class="block">(วาง stack trace 800 บรรทัด)</pre>
+    <p>กิน context และ log อาจมีข้อมูลลับ</p>
+  </div>
+  <div class="panel good">
+    <h3>ชี้ไฟล์</h3>
+    <pre class="block">log อยู่ที่ logs/app-2026-12-01.log
+error เริ่มประมาณ 14:32</pre>
+  </div>
+</div>
+
+<h3>ประโยคที่ช่วยได้บ่อย</h3>
+<ul class="plain">
+  <li>“ยังไม่ต้องแก้โค้ด สรุปแนวทาง 2–3 ทางพร้อมข้อดีข้อเสียก่อน”</li>
+  <li>“ทำ task 1 ก่อน แล้วหยุดให้ดู”</li>
+  <li>“ถ้าไม่แน่ใจเรื่องไหน ให้ถามก่อน อย่าเดา”</li>
+  <li>“แสดงผลรัน test จริง พร้อมคำสั่งที่ใช้”</li>
+  <li>“บันทึกการตัดสินใจนี้ลง decision log ของ PROJECT.md”</li>
+</ul>
+</section>
+
+<!-- 6 -->
+<section>
+<h2 id="s6"><span class="n">6</span>สิ่งที่ Dev ต้องทำเอง</h2>
+<p>นี่คือนโยบายบริษัท (rules section 13) ไม่มีใครผ่อนผันได้ ทั้ง PROJECT.md, Checkpoint หรือคำสั่งในแชท</p>
+<div class="table-wrap"><table>
+<thead><tr><th>เรื่อง</th><th>Claude ทำ</th><th>คุณทำ</th></tr></thead>
+<tbody>
+<tr><td>อนุมัติแผน</td><td>สรุป plan, design, test plan</td><td>อ่านและตอบ “อนุมัติ” ที่ G1</td></tr>
+<tr><td>GitLab</td><td>commit ในเครื่องเมื่อคุณสั่ง, เตรียมข้อความ MR</td><td>review diff, push, เปิดและ merge MR</td></tr>
+<tr><td>UAT</td><td>สร้าง bundle, SHA256, runbook ในเครื่อง</td><td>ship, install, health check, rollback</td></tr>
+<tr><td>PROD</td><td>เตรียม bundle และ checklist</td><td>ส่งทีม operations</td></tr>
+<tr><td>Secret</td><td>ระบุชื่อและ Vault path เท่านั้น</td><td>ใส่ค่าใน Vault หรือไฟล์บน UAT host</td></tr>
+<tr><td>สถานะ <code>uat</code>, <code>done</code></td><td>อัปเดตเมื่อคุณแจ้ง</td><td>แจ้งเมื่อ deploy หรือผ่าน UAT แล้ว</td></tr>
+</tbody></table></div>
+<div class="note"><strong>ถ้าเห็น permission denied ตอน git push หรือ ssh</strong> แปลว่าระบบทำงานถูกต้อง อย่าเพิ่ม allow rule แบบกว้าง (<code>Bash(*)</code>, bypass mode) เพื่อให้ผ่าน</div>
+</section>
+
+<!-- 7 -->
+<section>
+<h2 id="s7"><span class="n">7</span>ประหยัด context และ token</h2>
+<ul class="plain">
+  <li><code>/clear</code> ทุกครั้งที่เปลี่ยน ticket ข้อมูลที่ต้องจำอยู่ในไฟล์ ticket, plan, PROJECT.md อยู่แล้ว</li>
+  <li><code>/compact</code> เมื่อ session ยาว หรือเมื่อ <code>/context</code> บอกว่าใกล้เต็ม</li>
+  <li>ให้ <code>research</code> ค้นโค้ดแทนการสั่ง “อ่านทั้ง project”</li>
+  <li>ชี้ path ของ log และไฟล์แทนการวางเนื้อหาในแชท</li>
+  <li>Agent ทำงานเป็นภาษาอังกฤษเพื่อประหยัด token และคุยกับคุณเป็นภาษาไทย ไม่ต้องสั่งให้แปลรายงานทั้งฉบับ อ่านจากไฟล์ได้เลย</li>
+  <li>เก็บ <code>CLAUDE.md</code> ให้สั้น ใส่แค่สิ่งที่ใช้ทุก session: โปรเจกต์คืออะไร, คำสั่ง build/test, จุดที่มักพลาด</li>
+</ul>
+</section>
+
+<!-- 8 -->
+<section>
+<h2 id="s8"><span class="n">8</span>ความปลอดภัย</h2>
+<div class="fixed">
+  <h3>ห้ามเด็ดขาด</h3>
+  <ul>
+    <li>วาง password, token, API key ลงในแชท ถ้าเผลอวาง ให้ rotate ทันที</li>
+    <li>เปิด bypass mode หรือใช้ <code>--dangerously-skip-permissions</code></li>
+    <li>เพิ่ม allow rule แบบกว้าง หรือใส่ permission ใน <code>~/.claude/settings.json</code></li>
+    <li>ใช้ <code>/add-dir</code> ดึงโฟลเดอร์ของโปรเจกต์อื่นเข้ามา</li>
+    <li>ให้ Claude ใช้ GitLab token, SSH key หรือ Vault token ที่ใช้ร่วมหลายโปรเจกต์</li>
+    <li>สั่งให้ข้าม test, lint หรือ GATE เพื่อให้เสร็จเร็ว</li>
+  </ul>
+</div>
+<ul class="plain">
+  <li>Library ใหม่ต้องเป็น license ที่ใช้เชิงพาณิชย์ได้ (MIT, Apache-2.0, BSD) ถ้าเป็น GPL, AGPL, LGPL, BSL, SSPL หรือไม่ชัด Claude จะถามก่อนและทำเครื่องหมาย ⚠</li>
+  <li>Claude ต้องไม่เดา IP, host, port, version หรือ Vault path ถ้าเห็นค่าที่ไม่รู้ที่มา ให้ถามว่ามาจากไหน</li>
+  <li>ผลที่ Claude รายงาน (test ผ่าน, scan clean) ต้องมาจากการรันจริง ถ้าสงสัยให้ขอดูคำสั่งและ output</li>
+</ul>
+</section>
+
+<!-- 9 -->
+<section>
+<h2 id="s9"><span class="n">9</span>Checklist ก่อน push (G3)</h2>
+<ul class="check">
+  <li><span><code>/check</code> ได้ <code>APPROVED</code> และ <code>sec</code> ไม่ได้ <code>FAIL</code></span></li>
+  <li><span>อ่าน diff ทุกไฟล์ด้วยตัวเอง ไม่ใช่อ่านแค่สรุปของ Claude</span></li>
+  <li><span>ไม่มีไฟล์ที่อยู่นอกขอบเขต ticket ติดมา</span></li>
+  <li><span>ทุก AC มีโค้ดและ test รองรับ (ดูหัวข้อ “ACs with no code or no test” ในผล /check)</span></li>
+  <li><span>ไม่มี secret, ค่า config จริง หรือข้อมูลส่วนบุคคลใน diff</span></li>
+  <li><span>Library ที่เพิ่มอยู่ใน <code>LICENSE-REGISTER.md</code></span></li>
+  <li><span>Branch ชื่อ <code>feature/&lt;ID&gt;-&lt;slug&gt;</code> หรือ <code>bugfix/&lt;ID&gt;-&lt;slug&gt;</code>, commit ขึ้นต้นด้วย ticket ID</span></li>
+  <li><span>Rebase หรือ merge base branch ล่าสุดแล้ว และ build/test ยังผ่าน</span></li>
+</ul>
+</section>
+
+<!-- 10 -->
+<section>
+<h2 id="s10"><span class="n">10</span>ปัญหาที่เจอบ่อย</h2>
+<dl class="faq">
+  <dt>Claude บอกให้รัน <code>/adopt</code> หรือ <code>/kickoff</code></dt>
+  <dd>โปรเจกต์ยังไม่เปิดใช้กฎทีม (PROJECT.md ไม่มี หรือ Status ไม่ใช่ <code>applied</code>) รันคำสั่งตามประเภทโปรเจกต์ก่อน</dd>
+  <dt>สั่ง <code>/implement</code> แล้ว Claude ไม่ยอมเริ่ม</dt>
+  <dd>การรัน <code>/implement</code> ไม่ถือเป็นการอนุมัติ ต้องพิมพ์ “อนุมัติ” หลังสรุปของ <code>/feature</code> หรือใน message เดียวกัน</dd>
+  <dt><code>dev</code> กับ <code>review</code> วนครบ 3 รอบแล้วยังไม่ผ่าน</dt>
+  <dd>Claude จะหยุดและแสดงจุดที่ยังเห็นต่างของทั้งสองฝ่าย ให้คุณตัดสิน หรือกลับไปแก้ plan/design ถ้าต้นเหตุอยู่ที่แผน</dd>
+  <dt>เลข ticket ชนกันตอน merge</dt>
+  <dd>ฝั่งที่ merge ทีหลังเปลี่ยนเลข ป้องกันโดย sync base branch ก่อนเปิด ticket ใหม่ทุกครั้ง</dd>
+  <dt>Claude ตอบยาวหรือเริ่มสับสนเรื่องงานก่อนหน้า</dt>
+  <dd>context เต็มหรือปนกัน ใช้ <code>/compact</code> หรือ <code>/clear</code> แล้วเริ่มใหม่ด้วย ticket ID</dd>
+  <dt>อยากปิดกฎทีมชั่วคราว</dt>
+  <dd>ตั้ง <code>Status: pending</code> ใน PROJECT.md นโยบายบริษัท (section 13) ยังมีผลอยู่</dd>
+</dl>
+</section>
+</main>
+</div>
+
+</body></html>

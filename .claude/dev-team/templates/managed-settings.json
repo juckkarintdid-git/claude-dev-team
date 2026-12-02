@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git remote add *)",
+      "Bash(git remote set-url *)",
+      "Bash(glab *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(sftp *)",
+      "Bash(rsync *)",
+      "Bash(docker context *)",
+      "Bash(docker -H *)",
+      "Bash(docker --host *)",
+      "Bash(docker --context *)"
+    ]
+  }
+}

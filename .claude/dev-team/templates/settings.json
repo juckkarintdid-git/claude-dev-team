@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git remote add *)",
+      "Bash(git remote set-url *)",
+      "Bash(glab *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(sftp *)",
+      "Bash(rsync *)",
+      "Bash(docker context *)",
+      "Bash(docker -H *)",
+      "Bash(docker --host *)",
+      "Bash(docker --context *)",
+      "Bash(./deploy/scripts/25-ship.sh *)",
+      "Bash(./deploy/scripts/30-install.sh *)",
+      "Bash(./deploy/scripts/90-rollback.sh uat *)",
+      "Bash(./deploy/scripts/90-rollback.sh prod *)",
+      "Bash(bash ./deploy/scripts/25-ship.sh *)",
+      "Bash(bash ./deploy/scripts/30-install.sh *)",
+      "Bash(bash deploy/scripts/25-ship.sh *)",
+      "Bash(bash deploy/scripts/30-install.sh *)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(./deploy/deploy.sh *)",
+      "Bash(bash ./deploy/deploy.sh *)",
+      "Bash(bash deploy/deploy.sh *)"
+    ]
+  }
+}
